@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Toyama · 富山 — Interactive Winter Field Guide (2N / 3D)</title>
+  <meta name="description" content="Comprehensive interactive 2-night / 3-day winter travel guide & itinerary planner for Toyama Prefecture, Japan.">
+  <meta name="theme-color" content="#163a5f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icons/icon-256.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ======================== STICKY GLASS HEADER ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandHome">
+        <img src="assets/icons/icon-256.png" alt="Toyama Guide icon" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-title">TOYAMA <span class="jp-inline">富山</span></span>
+          <span class="brand-sub">Winter Field Guide · 2N / 3D</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Views">
+        <button class="nav-tab active" data-view="explore">
+          <span class="nav-icon">🧭</span><span>Explore</span>
+          <span class="pill-count" id="navExploreCount">0</span>
+        </button>
+        <button class="nav-tab" data-view="planner">
+          <span class="nav-icon">🗓</span><span>3-Day Plan</span>
+          <span class="pill-count accent" id="navPlanCount">0</span>
+        </button>
+        <button class="nav-tab" data-view="food">
+          <span class="nav-icon">🍣</span><span>Food & Sake</span>
+          <span class="pill-count" id="navFoodCount">0</span>
+        </button>
+        <button class="nav-tab" data-view="survival">
+          <span class="nav-icon">❄</span><span>Winter & NY</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-pill" id="btnShortlistJump" title="Show Shortlisted Must-Dos">
+          <span>★</span><span id="headerStarCount">0</span>
+        </button>
+        <button class="icon-pill" id="btnDismissedDrawer" title="View or Restore Dismissed Items">
+          <span>✕</span><span class="hide-sm">Dismissed</span><span id="headerDismissCount">0</span>
+        </button>
+        <button class="icon-btn" id="btnThemeToggle" title="Toggle Washi Light / Alpine Dark Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== HERO BANNER ======================== -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="assets/img/hero-tateyama-bay.jpg" alt="Winter sunrise over Toyama Bay and the snow-covered Tateyama Mountain Range from Amaharashi Coast">
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hanko-stamp">冬の富山</span>
+        <span>2 Nights · 3 Days · Late Dec / Early Jan Edition</span>
+      </div>
+
+      <h1 class="hero-title">
+        Between <em>3,000m Alps</em> &amp; a <em>1,000m Bay</em>
+      </h1>
+
+      <p class="hero-lead">
+        Starting from zero? Everything worth seeing, eating, soaking in, and skipping across Toyama Prefecture in peak winter — built so you can <strong>dismiss</strong> what isn’t your vibe, <strong>star</strong> your favorites, and snap together a crisp 3-day plan.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-jump="explore">Start Triage &amp; Explore →</button>
+        <button class="btn btn-glass" data-jump="planner">Open 3-Day Itinerary Builder</button>
+        <button class="btn btn-glass" data-jump="survival">⚠ New Year Hours &amp; Closures</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-val">Peak Winter</span>
+          <span class="stat-lbl">Himi Kan-buri, Red Crab &amp; Snowy Alps</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-val">4 Closed Sights</span>
+          <span class="stat-lbl">Alpine Route &amp; Kurobe Trolley flagged</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-val">100% Saved</span>
+          <span class="stat-lbl">Your dismissals &amp; plan stay offline</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== WINTER / NEW YEAR ALERT RIBBON ======================== -->
+  <div class="advisory-ribbon" id="advisoryRibbon">
+    <div class="advisory-inner">
+      <div class="advisory-badge">WINTER &amp; NEW YEAR HEADS-UP</div>
+      <p class="advisory-text">
+        <strong>Going late Dec – early Jan?</strong> The Tateyama Alpine Route &amp; Kurobe Trolley are <strong>closed for winter</strong>, and city museums close <strong>Dec 29 – Jan 1</strong>. Meanwhile, <strong>Amaharashi Coast, Kansui Park, Zuiryuji, Gokayama snow villages, Unazuki Onsen, Hie Shrine Hatsumode &amp; Himi Kan-buri</strong> are at their absolute peak!
+      </p>
+      <div class="advisory-actions">
+        <button class="btn-mini" id="btnFilterNYOpen">Filter Jan 1 Open</button>
+        <button class="btn-mini subtle" id="btnDismissRibbon" title="Dismiss banner">Got it ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MAIN CONTENT CONTAINER ======================== -->
+  <main class="main-wrap">
+
+    <!-- ==================== VIEW 1: EXPLORE & TRIAGE ==================== -->
+    <section class="view-section active" id="view-explore">
+      <!-- Interactive Stylized Map Panel -->
+      <div class="map-panel" id="mapPanel">
+        <div class="map-header">
+          <div>
+            <span class="section-kicker">PREFECTURE OVERVIEW · 富山県マップ</span>
+            <h2 class="section-title-sm">Interactive Toyama Winter Map</h2>
+          </div>
+          <div class="map-controls">
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot dot-star"></i>Shortlisted</span>
+              <span class="legend-item"><i class="dot dot-d1"></i>Day 1</span>
+              <span class="legend-item"><i class="dot dot-d2"></i>Day 2</span>
+              <span class="legend-item"><i class="dot dot-d3"></i>Day 3</span>
+              <span class="legend-item"><i class="dot dot-closed"></i>Winter Closed</span>
+            </div>
+            <button class="btn-mini subtle" id="btnToggleMap">Hide Map</button>
+          </div>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <!-- Custom Stylized Toyama Bay & Tateyama Alps SVG -->
+          <svg id="toyamaMapSvg" viewBox="-120 140 1200 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive stylized map of Toyama Prefecture">
+            <defs>
+              <linearGradient id="bayGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--map-sea-deep)"/>
+                <stop offset="100%" stop-color="var(--map-sea-shallow)"/>
+              </linearGradient>
+              <linearGradient id="alpsGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--map-alps-top)"/>
+                <stop offset="100%" stop-color="var(--map-alps-base)"/>
+              </linearGradient>
+              <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <!-- Ocean Background (Sea of Japan / Toyama Bay) extended full-bleed -->
+            <rect x="-260" y="0" width="1480" height="820" fill="url(#bayGrad)"/>
+
+            <!-- Bathymetry Contour Rings in Toyama Bay (1,000m Submarine Canyon!) -->
+            <path d="M360,120 C460,100 620,120 710,200 C650,285 520,310 420,255 C365,220 330,165 360,120 Z" fill="none" stroke="var(--map-contour)" stroke-width="1.2" stroke-dasharray="4 6"/>
+            <path d="M405,150 C485,140 595,155 655,210 C610,265 515,280 445,240 C405,215 385,175 405,150 Z" fill="none" stroke="var(--map-contour)" stroke-width="1" stroke-dasharray="3 5"/>
+            <text x="525" y="218" class="map-water-label" text-anchor="middle">TOYAMA BAY · 富山湾</text>
+            <text x="525" y="238" class="map-water-sub" text-anchor="middle">Depth 1,000m+ · Natural Seafood Aquarium</text>
+
+            <!-- Noto Peninsula (West Edge) + Toyama Prefecture Landmass extended full-bleed -->
+            <path d="M-260,0 L285,0 L315,75 L340,165 L322,235 L335,295 L370,348 L430,378 L535,342 L615,358 L695,315 L775,245 L885,190 L1220,145 L1220,820 L-260,820 Z" fill="var(--map-land)" stroke="var(--map-coast)" stroke-width="2.5"/>
+
+            <!-- Toyama Prefecture Subtle Interior Topography -->
+            <path d="M685,320 Q740,420 795,520 Q855,615 1220,650 L1220,820 L540,820 Q575,650 615,550 Q650,435 685,320 Z" fill="url(#alpsGrad)" opacity="0.55"/>
+            <path d="M-260,560 Q140,545 335,640 Q420,700 500,820 L-260,820 Z" fill="url(#alpsGrad)" opacity="0.38"/>
+
+            <!-- Stylized Snow-Capped Tateyama Alps Peaks (East Wall) -->
+            <g class="map-alps" opacity="0.85">
+              <polygon points="710,590 755,500 800,590" fill="var(--map-peak)"/>
+              <polygon points="739,532 755,500 771,532 762,526 755,535 748,526" fill="#ffffff"/>
+              <polygon points="765,610 822,482 880,610" fill="var(--map-peak)"/>
+              <polygon points="801,528 822,482 843,528 831,520 822,533 812,520" fill="#ffffff"/>
+              <polygon points="840,595 885,515 930,595" fill="var(--map-peak)"/>
+              <polygon points="869,544 885,515 901,544 892,538 885,547 878,538" fill="#ffffff"/>
+              <text x="822" y="636" class="map-mountain-label" text-anchor="middle">TATEYAMA ALPS · 立山連峰</text>
+              <text x="822" y="652" class="map-mountain-sub" text-anchor="middle">3,015m · Visible Across the Bay</text>
+            </g>
+
+            <!-- Rivers (Shogawa, Jinzu, Kurobe) -->
+            <path d="M265,755 Q310,685 358,622 Q390,545 432,378" fill="none" stroke="var(--map-river)" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M510,755 Q522,640 538,465 Q538,400 534,342" fill="none" stroke="var(--map-river)" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M845,455 Q795,380 766,318 Q735,280 715,245" fill="none" stroke="var(--map-river)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+            <!-- Rail & Bus Corridors -->
+            <!-- Hokuriku Shinkansen (Gold dashed) -->
+            <path d="M180,535 Q310,492 396,472 Q475,450 542,434 Q640,395 726,332 Q810,275 930,210" fill="none" stroke="#c89b3c" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round" opacity="0.9"/>
+            <text x="655" y="405" class="map-route-label" fill="#b08222" transform="rotate(-24 655 405)">Hokuriku Shinkansen</text>
+
+            <!-- Ainokaze + Himi Line (Coastal Indigo) -->
+            <path d="M312,266 Q336,308 356,344 Q375,392 388,444 Q465,436 542,434" fill="none" stroke="#2c5e8a" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+            <!-- Portram to Iwase -->
+            <path d="M542,434 L535,342" fill="none" stroke="#a65b33" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- World Heritage Bus (Shin-Takaoka -> Inami -> Shogawa -> Gokayama) -->
+            <path d="M388,462 Q368,525 332,586 Q348,605 358,622 Q305,665 255,698" fill="none" stroke="#3c6e47" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- JR Takayama Line (Toyama -> Etchu Yatsuo) -->
+            <path d="M542,434 Q515,520 482,602" fill="none" stroke="#a36b2c" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.8"/>
+
+            <!-- Chiho Railway to Unazuki -->
+            <path d="M726,332 L766,318 L806,374" fill="none" stroke="#7a4988" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- Major Area Watermark Labels -->
+            <text x="568" y="426" class="map-hub-label">TOYAMA STA.</text>
+            <text x="342" y="476" class="map-area-label" text-anchor="end">TAKAOKA</text>
+            <text x="292" y="254" class="map-area-label" text-anchor="end">HIMI</text>
+            <text x="218" y="726" class="map-area-label">GOKAYAMA</text>
+            <text x="782" y="298" class="map-area-label">UNAZUKI</text>
+            <text x="562" y="330" class="map-area-label">IWASE</text>
+            <text x="454" y="622" class="map-area-label" text-anchor="end">YATSUO</text>
+
+            <!-- Dynamic Interactive Pins injected by JS -->
+            <g id="mapPinsLayer"></g>
+          </svg>
+          <div class="map-tooltip" id="mapTooltip" hidden></div>
+        </div>
+      </div>
+
+      <!-- Search, Filters & Bulk Triage Bar -->
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-ico">⌕</span>
+            <input type="search" id="searchInput" placeholder="Search places, sushi, temples, trams, Gokayama… (press /)" autocomplete="off">
+          </div>
+
+          <div class="quick-toggles">
+            <button class="chip" data-filter="must">✨ Must-See</button>
+            <button class="chip" data-filter="ny-open">🎍 Open Jan 1</button>
+            <button class="chip" data-filter="indoor">🏠 Indoor Backup</button>
+            <button class="chip" data-filter="starred">★ Shortlist</button>
+            <button class="chip" data-filter="visited">✓ Visited</button>
+            <button class="chip subtle-danger" id="btnDismissAllClosures" title="Dismiss all 4 winter closure alert cards once you've read them">✕ Clear Winter Alerts</button>
+          </div>
+        </div>
+
+        <div class="zone-pills" id="zonePills" role="tablist" aria-label="Filter by Toyama region">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsSummary">Showing all active spots</span>
+          <div class="results-right">
+            <label class="sort-wrap">
+              <span>Sort:</span>
+              <select id="sortSelect">
+                <option value="priority">Recommended First</option>
+                <option value="zone">By Region</option>
+                <option value="ny">New Year Friendly First</option>
+                <option value="name">A – Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place Cards Grid -->
+      <div class="cards-grid" id="placesGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="empty-state" id="exploreEmpty" hidden>
+        <div class="empty-icon">🏔</div>
+        <h3>No spots match these filters</h3>
+        <p>Try clearing a filter, or open your <strong>Dismissed</strong> tray to restore spots you hid earlier.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="btnResetFilters">Reset Filters</button>
+          <button class="btn btn-outline" id="btnOpenDismissedFromEmpty">Review Dismissed</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 2-NIGHT / 3-DAY PLANNER ==================== -->
+    <section class="view-section" id="view-planner">
+      <div class="section-intro">
+        <div>
+          <span class="section-kicker">2 NIGHTS · 3 DAYS ITINERARY STUDIO</span>
+          <h2 class="section-title">Build Your Toyama 3-Day Flow</h2>
+          <p class="section-sub">Load one of 3 winter-tested itineraries below, or assign any spot from Explore straight into Day 1, 2, or 3. Reorder stops, jot down hotel/train notes, and copy a clean summary for your travel partner.</p>
+        </div>
+        <div class="planner-export-btns">
+          <button class="btn btn-primary" id="btnCopyPlan">📋 Copy Shareable Plan</button>
+          <button class="btn btn-outline" id="btnExportJson">↓ Save Backup</button>
+          <label class="btn btn-outline file-btn">
+            ↑ Load Backup
+            <input type="file" id="inputImportJson" accept=".json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <!-- Preset Selector Cards -->
+      <div class="presets-grid" id="presetsGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- 3-Day Board -->
+      <div class="days-board" id="daysBoard">
+        <!-- Populated dynamically: Day 1, Day 2, Day 3 -->
+      </div>
+
+      <!-- Quick Unscheduled Shortlist Strip -->
+      <div class="unscheduled-box" id="unscheduledBox">
+        <div class="unscheduled-head">
+          <h3>★ Your Shortlisted Spots Not Yet Scheduled</h3>
+          <span class="muted">Tap Day 1, 2, or 3 to slot them in</span>
+        </div>
+        <div class="unscheduled-list" id="unscheduledList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FOOD & SAKE BUCKET LIST ==================== -->
+    <section class="view-section" id="view-food">
+      <div class="food-hero-banner">
+        <img src="assets/img/toyama-cuisine.jpg" alt="Toyama winter seafood sushi, masuzushi trout sushi, and local sake">
+        <div class="food-hero-overlay">
+          <span class="section-kicker light">NATURAL SEAFOOD AQUARIUM · 富山の美食</span>
+          <h2>Toyama Winter Food &amp; Sake Bucket List</h2>
+          <p>Winter is Toyama’s finest culinary season. Star what you’re craving, dismiss anything that doesn’t appeal (squid ink, we get it!), and check dishes off as you eat your way across the bay.</p>
+          <div class="food-progress-bar">
+            <span id="foodStatsText">0 eaten · 0 must-eat · 0 dismissed</span>
+            <div class="food-filter-pills">
+              <button class="chip light active" data-food-filter="all">All Active</button>
+              <button class="chip light" data-food-filter="must">★ Must Eat</button>
+              <button class="chip light" data-food-filter="eaten">✓ Eaten</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-grid" id="foodGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: WINTER & NEW YEAR SURVIVAL ==================== -->
+    <section class="view-section" id="view-survival">
+      <div class="section-intro">
+        <div>
+          <span class="section-kicker">ESSENTIAL LOGISTICS · 冬の攻略ガイド</span>
+          <h2 class="section-title">Winter &amp; New Year Survival Playbook</h2>
+          <p class="section-sub">Everything a first-timer needs to navigate Toyama smoothly in late December / early January — holiday closures, IC card gotchas, snow-melting sidewalks, and handy local phrases.</p>
+        </div>
+      </div>
+
+      <!-- New Year Dec 28 - Jan 4 Calendar -->
+      <div class="survival-block">
+        <h3 class="block-title">🎍 New Year (Nenmatsu-Nenshi) Day-by-Day Reality</h3>
+        <div class="ny-calendar-grid" id="nyCalendarGrid"></div>
+      </div>
+
+      <!-- Transit & IC Card Table -->
+      <div class="survival-block">
+        <h3 class="block-title">🚆 Getting Around Toyama &amp; IC Card Cheat Sheet</h3>
+        <div class="transit-grid" id="transitGrid"></div>
+      </div>
+
+      <!-- Interactive Packing Checklist + Toyama Phrasebook side-by-side -->
+      <div class="survival-split">
+        <div class="survival-block">
+          <div class="block-title-row">
+            <h3 class="block-title">🎒 Winter Packing &amp; Prep Checklist</h3>
+            <span class="pill-count" id="packProgress">0 / 10</span>
+          </div>
+          <div class="checklist" id="packingChecklist"></div>
+        </div>
+
+        <div class="survival-block">
+          <h3 class="block-title">🗣 Useful Toyama Phrases (Tap to Copy)</h3>
+          <div class="phrase-list" id="phraseList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Toyama Winter Field Guide · 富山</strong>
+        <p class="muted">Offline-ready interactive guide. All dismissals, stars, notes &amp; 3-day itineraries stay saved in your browser.</p>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-mini subtle" id="btnRestoreEverything">Reset All Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== PLACE DETAIL MODAL ======================== -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="btnCloseDetail" aria-label="Close details">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================== DISMISSED TRAY DRAWER ======================== -->
+  <div class="drawer-backdrop" id="dismissedDrawer" hidden role="dialog" aria-modal="true" aria-label="Dismissed items">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3>Dismissed Items</h3>
+          <p class="muted">Nothing is permanently deleted — restore anything with one tap.</p>
+        </div>
+        <button class="modal-close static" id="btnCloseDrawer" aria-label="Close drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="dismissedList"></div>
+      <div class="drawer-foot">
+        <button class="btn btn-outline" id="btnRestoreAllDismissed">Restore All Dismissed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== FLOATING UNDO TOAST ======================== -->
+  <div class="toast" id="toast" hidden role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button class="toast-undo" id="toastUndo" hidden>Undo</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

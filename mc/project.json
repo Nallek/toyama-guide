@@ -1,0 +1,21 @@
+{
+  "name": "Toyama Guide",
+  "kind": "site",
+  "version": "1.0.0",
+  "phase": "Live interactive 2N/3D Toyama winter guide",
+  "icon": "assets/icons/icon-256.png",
+  "launch": [
+    {
+      "id": "site",
+      "label": "Open Toyama Guide",
+      "kind": "url",
+      "target": "https://nallek.github.io/toyama-guide/"
+    },
+    {
+      "id": "folder",
+      "label": "Folder",
+      "kind": "folder",
+      "target": "."
+    }
+  ]
+}

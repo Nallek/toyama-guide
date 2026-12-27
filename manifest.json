@@ -1,0 +1,21 @@
+{
+  "name": "Toyama Winter Field Guide",
+  "short_name": "Toyama Guide",
+  "description": "Interactive 2-night / 3-day winter travel guide & itinerary planner for Toyama Prefecture, Japan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1826",
+  "theme_color": "#163a5f",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/master.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
