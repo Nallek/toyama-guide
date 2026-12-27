@@ -94,6 +94,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'indoor', 'photo', 'easy-transit'],
       mapPos: { x: 545, y: 465 },
       image: 'assets/img/toyama-craft-glass.jpg',
+      photoCredit: 'Wpcpey (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Glass_Art_Museum_Interior_3_2017.JPG',
       mapsQuery: 'Toyama Glass Art Museum TOYAMA Kirari'
     },
     {
@@ -117,6 +119,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'free', 'photo', 'easy-transit'],
       mapPos: { x: 540, y: 418 },
       image: 'assets/img/kansui-park.jpg',
+      photoCredit: 'えむかとー (Public domain) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Fugan-unga_Kansui_Park_013.jpg',
       mapsQuery: 'Fugan Canal Kansui Park Toyama'
     },
     {
@@ -140,6 +144,8 @@ window.TOYAMA_DATA = {
       vibes: ['indoor', 'photo', 'easy-transit'],
       mapPos: { x: 525, y: 405 },
       image: 'assets/img/tad-museum.jpg',
+      photoCredit: '掬茶 (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Prefectural_Museum_of_Art_and_Design_seen_from_Fugan_Unga_Kansui_Park_20180504.jpg',
       mapsQuery: 'Toyama Prefectural Museum of Art and Design'
     },
     {
@@ -163,6 +169,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'free', 'hatsumode', 'easy-transit'],
       mapPos: { x: 558, y: 478 },
       image: 'assets/img/hie-shrine.jpg',
+      photoCredit: 'nnh (Public domain) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama-Hie-jinja_haiden.jpeg',
       mapsQuery: 'Toyama Hie Shrine Sanno'
     },
     {
@@ -186,6 +194,8 @@ window.TOYAMA_DATA = {
       vibes: ['indoor', 'easy-transit'],
       mapPos: { x: 550, y: 482 },
       image: 'assets/img/ikeda-apothecary.jpg',
+      photoCredit: 'Arara0123 (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:%E6%B1%A0%E7%94%B0%E5%B1%8B%E5%AE%89%E5%85%B5%E8%A1%9B%E5%95%86%E5%BA%97_%E5%A4%96%E8%A6%B3.JPG',
       mapsQuery: 'Ikeda Yasubei Shoten Toyama'
     },
     {
@@ -209,6 +219,8 @@ window.TOYAMA_DATA = {
       vibes: ['free', 'photo', 'easy-transit'],
       mapPos: { x: 538, y: 452 },
       image: 'assets/img/toyama-castle.jpg',
+      photoCredit: 'Suicasmo (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Castle_20170414.jpg',
       mapsQuery: 'Toyama Castle Ruins Park'
     },
     {
@@ -232,6 +244,8 @@ window.TOYAMA_DATA = {
       vibes: ['free', 'indoor', 'photo', 'easy-transit'],
       mapPos: { x: 548, y: 444 },
       image: 'assets/img/city-hall-view.jpg',
+      photoCredit: '663highland (CC BY 2.5) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_City_Hall03nt3200.jpg',
       mapsQuery: 'Toyama City Hall Observation Tower'
     },
     {
@@ -255,6 +269,8 @@ window.TOYAMA_DATA = {
       vibes: ['food', 'indoor', 'easy-transit'],
       mapPos: { x: 542, y: 434 },
       image: 'assets/img/toyama-marche.jpg',
+      photoCredit: 'Wpcpey (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Station_%E3%81%8D%E3%81%A8%E3%81%8D%E3%81%A8%E5%B8%82%E5%A0%B4%E3%81%A8%E3%82%84%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7_2017.jpg',
       mapsQuery: 'Toyama Marche Toyama Station'
     },
 
@@ -280,6 +296,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'photo', 'easy-transit'],
       mapPos: { x: 532, y: 342 },
       image: 'assets/img/historic-street.jpg',
+      photoCredit: 'Suikotei (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Higashi-Iwase_Station_20240428_01.jpg',
       mapsQuery: 'Iwase Historic District Toyama'
     },
     {
@@ -303,6 +321,8 @@ window.TOYAMA_DATA = {
       vibes: ['food', 'indoor', 'easy-transit'],
       mapPos: { x: 544, y: 332 },
       image: 'assets/img/masuizumi-sake.jpg',
+      photoCredit: 'Richard, enjoy my life! (CC BY-SA 2.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B1%B1_%E7%9A%87%E5%9B%BD%E6%99%B4%E9%85%92%E9%80%A0.jpg',
       mapsQuery: 'Saseki Masuizumi Iwase Toyama'
     },
 
@@ -327,7 +347,9 @@ window.TOYAMA_DATA = {
       nyNote: 'Coastline & viewpoints OPEN 24/7 all New Year! Michi-no-Eki deck/café usually stays open (may adjust hours Dec 31–Jan 1).',
       vibes: ['iconic', 'free', 'photo'],
       mapPos: { x: 356, y: 344 },
-      image: 'assets/img/hero-tateyama-bay.jpg',
+      image: 'assets/img/amaharashi-coast.jpg',
+      photoCredit: 'DD51612 at Japanese Wikipedia (CC BY 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Himi-line-amaharashi.jpg',
       mapsQuery: 'Amaharashi Coast Takaoka Toyama'
     },
     {
@@ -351,6 +373,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'photo', 'hatsumode', 'easy-transit'],
       mapPos: { x: 382, y: 462 },
       image: 'assets/img/zuiryuji-temple.jpg',
+      photoCredit: '柑橘類 (talk) (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Zuiryuji_Temple_2010-08-29_02.jpg',
       mapsQuery: 'Zuiryuji Temple Takaoka Toyama'
     },
     {
@@ -374,6 +398,8 @@ window.TOYAMA_DATA = {
       vibes: ['photo', 'easy-transit'],
       mapPos: { x: 372, y: 432 },
       image: 'assets/img/kanayamachi.jpg',
+      photoCredit: 'Isoyan (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Takaoka-shi_Kanayamachi,_Toyama,_historic_industrial_town(metal).JPG',
       mapsQuery: 'Kanayamachi Takaoka Toyama'
     },
     {
@@ -397,6 +423,8 @@ window.TOYAMA_DATA = {
       vibes: ['free', 'hatsumode', 'easy-transit'],
       mapPos: { x: 388, y: 444 },
       image: 'assets/img/takaoka-daibutsu.jpg',
+      photoCredit: '柑橘類 (talk) (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Daibutsu_Temple_1-1.jpg',
       mapsQuery: 'Takaoka Daibutsu Toyama'
     },
     {
@@ -420,6 +448,8 @@ window.TOYAMA_DATA = {
       vibes: ['indoor', 'easy-transit'],
       mapPos: { x: 396, y: 432 },
       image: 'assets/img/doraemon-tram.jpg',
+      photoCredit: 'MaedaAkihiko (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Manyo_MLRV-1003B_DORAEMON-TRAM.jpg',
       mapsQuery: 'Takaoka Station Manyosen Tram'
     },
 
@@ -445,6 +475,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'food', 'onsen', 'photo'],
       mapPos: { x: 312, y: 266 },
       image: 'assets/img/himi-banyagai.jpg',
+      photoCredit: 'くろふね (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:%E3%81%B2%E3%81%BF%E7%95%AA%E5%B1%8B%E8%A1%97%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E6%B0%B7%E8%A6%8B%EF%BC%8920260221-IMG_5506.jpg',
       mapsQuery: 'Himi Banyagai Toyama'
     },
     {
@@ -468,6 +500,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'food', 'indoor'],
       mapPos: { x: 438, y: 374 },
       image: 'assets/img/shinminato-crab.jpg',
+      photoCredit: 'さかおり (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Boiled_Echizen_crab_(snow_crab)_male_and_female.jpg',
       mapsQuery: 'Shinminato Kittokito Market Imizu Toyama'
     },
     {
@@ -491,6 +525,8 @@ window.TOYAMA_DATA = {
       vibes: ['free', 'photo'],
       mapPos: { x: 422, y: 388 },
       image: 'assets/img/uchikawa-canal.jpg',
+      photoCredit: '漱石の猫 (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Azuma_bridge_2.jpg',
       mapsQuery: 'Uchikawa Canal Imizu Toyama'
     },
 
@@ -516,6 +552,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'photo'],
       mapPos: { x: 255, y: 698 },
       image: 'assets/img/gokayama-snow.jpg',
+      photoCredit: 'そらみみ (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Gokayama_Folklore_Museum_in_snow.JPG',
       mapsQuery: 'Ainokura Gassho-zukuri Village Gokayama Toyama'
     },
     {
@@ -539,6 +577,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'photo', 'indoor'],
       mapPos: { x: 358, y: 622 },
       image: 'assets/img/shogawa-cruise.jpg',
+      photoCredit: 'Taka-k (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Shogawa-kyo_268_xl.jpg',
       mapsQuery: 'Shogawa Gorge Cruise Komaki Dam Toyama'
     },
     {
@@ -562,6 +602,8 @@ window.TOYAMA_DATA = {
       vibes: ['photo', 'hatsumode'],
       mapPos: { x: 332, y: 586 },
       image: 'assets/img/inami-woodcarving.jpg',
+      photoCredit: 'Resto1578 (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:InamibetsuinZuisenji.JPG',
       mapsQuery: 'Inami Zuisenji Temple Nanto Toyama'
     },
 
@@ -587,6 +629,8 @@ window.TOYAMA_DATA = {
       vibes: ['iconic', 'onsen', 'photo'],
       mapPos: { x: 766, y: 318 },
       image: 'assets/img/unazuki-shogawa.jpg',
+      photoCredit: '掬茶 (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Old_Yamabiko_Bridge_over_the_Kurobe_River.jpg',
       mapsQuery: 'Unazuki Onsen Kurobe Toyama'
     },
     {
@@ -610,6 +654,8 @@ window.TOYAMA_DATA = {
       vibes: ['food', 'indoor'],
       mapPos: { x: 368, y: 525 },
       image: 'assets/img/saburomaru-whisky.jpg',
+      photoCredit: 'Keeezawa (CC BY 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Saburomaru_Distillery_20.jpg',
       mapsQuery: 'Saburomaru Distillery Tonami Toyama'
     },
 
@@ -635,6 +681,8 @@ window.TOYAMA_DATA = {
       vibes: ['photo', 'free'],
       mapPos: { x: 482, y: 602 },
       image: 'assets/img/etchu-yatsuo.jpg',
+      photoCredit: 'さかおり (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Owara_Kaze_no_Bon.Suwa-Machi_street_in_the_middle_of_the_night_on_September_3,_2017.jpg',
       mapsQuery: 'Suwacho Street Etchu Yatsuo Toyama'
     },
 
@@ -660,6 +708,8 @@ window.TOYAMA_DATA = {
       vibes: [],
       mapPos: { x: 752, y: 558 },
       image: 'assets/img/alpine-snow-wall.jpg',
+      photoCredit: 'タチヤマカムイ (CC BY-SA 4.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:%E5%9B%BD%E7%AB%8B%E5%85%AC%E5%9C%92%E7%AB%8B%E5%B1%B1_%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B7.jpg',
       mapsQuery: 'Tateyama Kurobe Alpine Route'
     },
     {
@@ -683,6 +733,8 @@ window.TOYAMA_DATA = {
       vibes: [],
       mapPos: { x: 806, y: 374 },
       image: 'assets/img/kurobe-trolley.jpg',
+      photoCredit: 'Yasu (talk) (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Kurobe_Gorge_Railway_1000_series_passenger_coach.jpg',
       mapsQuery: 'Kurobe Gorge Railway Unazuki'
     },
     {
@@ -706,6 +758,8 @@ window.TOYAMA_DATA = {
       vibes: [],
       mapPos: { x: 536, y: 382 },
       image: 'assets/img/canal-lock-winter.jpg',
+      photoCredit: 'kiwa dokokano (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:2_Chome-9_Nakajima,_Toyama-shi,_Toyama-ken_930-0801,_Japan_-_panoramio_(14).jpg',
       mapsQuery: 'Fugan Suijo Line Toyama'
     },
     {
@@ -729,6 +783,8 @@ window.TOYAMA_DATA = {
       vibes: [],
       mapPos: { x: 646, y: 356 },
       image: 'assets/img/firefly-squid-bay.jpg',
+      photoCredit: 'tail_furry (CC BY-SA 3.0) via Wikimedia Commons',
+      photoUrl: 'https://commons.wikimedia.org/wiki/File:Hotaruika_Museum,_Toyama,_Japan.jpg',
       mapsQuery: 'Hotaruika Museum Namerikawa Toyama'
     }
   ],

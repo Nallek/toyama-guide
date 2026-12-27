@@ -621,6 +621,8 @@
           <textarea id="detailNoteInput" data-place-note="${p.id}" placeholder="e.g., Reservation confirmation, bus time, what to order…">${escapeHtml(note)}</textarea>
         </div>
 
+        ${p.photoCredit ? `<div class="muted" style="font-size:0.75rem;">📷 Real photo: ${p.photoUrl ? `<a href="${escapeHtml(p.photoUrl)}" target="_blank" rel="noopener">${escapeHtml(p.photoCredit)}</a>` : escapeHtml(p.photoCredit)}</div>` : ''}
+
         <div class="detail-footer-actions">
           <div class="action-group" style="flex-wrap:wrap;">
             ${p.priority !== 'alert' ? `

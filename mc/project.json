@@ -1,8 +1,8 @@
 {
   "name": "Toyama Guide",
   "kind": "site",
-  "version": "1.1.0",
-  "phase": "Live 2N/3D Toyama guide (29 unique bespoke photos)",
+  "version": "1.2.0",
+  "phase": "Live 2N/3D Toyama guide (30 real Wikimedia photos)",
   "icon": "assets/icons/icon-256.png",
   "launch": [
     {

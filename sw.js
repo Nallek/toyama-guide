@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toyama-guide-v2';
+const CACHE_NAME = 'toyama-guide-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-256.png',
   './assets/img/hero-tateyama-bay.jpg',
+  './assets/img/amaharashi-coast.jpg',
   './assets/img/gokayama-snow.jpg',
   './assets/img/toyama-cuisine.jpg',
   './assets/img/toyama-craft-glass.jpg',
