@@ -139,7 +139,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Closed during New Year holidays (typically Dec 29 – Jan 1 or Jan 3; rooftop playground closed all winter Dec 1–Mar 15).',
       vibes: ['indoor', 'photo', 'easy-transit'],
       mapPos: { x: 525, y: 405 },
-      image: 'assets/img/toyama-craft-glass.jpg',
+      image: 'assets/img/tad-museum.jpg',
       mapsQuery: 'Toyama Prefectural Museum of Art and Design'
     },
     {
@@ -162,7 +162,7 @@ window.TOYAMA_DATA = {
       nyNote: 'PEAK NEW YEAR EVENT! Open all through Dec 31 – Jan 3 with festive stalls and warm drinks.',
       vibes: ['iconic', 'free', 'hatsumode', 'easy-transit'],
       mapPos: { x: 558, y: 478 },
-      image: 'assets/img/historic-street.jpg',
+      image: 'assets/img/hie-shrine.jpg',
       mapsQuery: 'Toyama Hie Shrine Sanno'
     },
     {
@@ -185,7 +185,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Typically closes Dec 30 or Dec 31 through Jan 2–3; reopens around Jan 4.',
       vibes: ['indoor', 'easy-transit'],
       mapPos: { x: 550, y: 482 },
-      image: 'assets/img/toyama-craft-glass.jpg',
+      image: 'assets/img/ikeda-apothecary.jpg',
       mapsQuery: 'Ikeda Yasubei Shoten Toyama'
     },
     {
@@ -208,7 +208,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Park grounds OPEN 24/7; Folk Museum inside keep & Sato Museum close Dec 28 – Jan 4.',
       vibes: ['free', 'photo', 'easy-transit'],
       mapPos: { x: 538, y: 452 },
-      image: 'assets/img/kansui-park.jpg',
+      image: 'assets/img/toyama-castle.jpg',
       mapsQuery: 'Toyama Castle Ruins Park'
     },
     {
@@ -231,7 +231,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Closed Dec 29 – Jan 3 for New Year municipal holidays.',
       vibes: ['free', 'indoor', 'photo', 'easy-transit'],
       mapPos: { x: 548, y: 444 },
-      image: 'assets/img/hero-tateyama-bay.jpg',
+      image: 'assets/img/city-hall-view.jpg',
       mapsQuery: 'Toyama City Hall Observation Tower'
     },
     {
@@ -254,7 +254,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Mostly OPEN through Dec 31 – Jan 3 (often slightly shortened hours on Dec 31 & Jan 1 — your #1 reliable food hub!).',
       vibes: ['food', 'indoor', 'easy-transit'],
       mapPos: { x: 542, y: 434 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/toyama-marche.jpg',
       mapsQuery: 'Toyama Marche Toyama Station'
     },
 
@@ -302,7 +302,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Boutique Iwase tasting rooms/pubs typically close Dec 30 – Jan 2 or 3. Check Instagram/Google Maps before riding out on Jan 1!',
       vibes: ['food', 'indoor', 'easy-transit'],
       mapPos: { x: 544, y: 332 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/masuizumi-sake.jpg',
       mapsQuery: 'Saseki Masuizumi Iwase Toyama'
     },
 
@@ -350,7 +350,7 @@ window.TOYAMA_DATA = {
       nyNote: 'OPEN year-round including New Year’s Day! Great reliable cultural highlight on Jan 1–2.',
       vibes: ['iconic', 'photo', 'hatsumode', 'easy-transit'],
       mapPos: { x: 382, y: 462 },
-      image: 'assets/img/historic-street.jpg',
+      image: 'assets/img/zuiryuji-temple.jpg',
       mapsQuery: 'Zuiryuji Temple Takaoka Toyama'
     },
     {
@@ -373,7 +373,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Historic cobblestone street OPEN 24/7; individual craft shops & casting studios close around Dec 29 – Jan 3.',
       vibes: ['photo', 'easy-transit'],
       mapPos: { x: 372, y: 432 },
-      image: 'assets/img/toyama-craft-glass.jpg',
+      image: 'assets/img/kanayamachi.jpg',
       mapsQuery: 'Kanayamachi Takaoka Toyama'
     },
     {
@@ -396,7 +396,7 @@ window.TOYAMA_DATA = {
       nyNote: 'OPEN every day including Jan 1!',
       vibes: ['free', 'hatsumode', 'easy-transit'],
       mapPos: { x: 388, y: 444 },
-      image: 'assets/img/gokayama-snow.jpg',
+      image: 'assets/img/takaoka-daibutsu.jpg',
       mapsQuery: 'Takaoka Daibutsu Toyama'
     },
     {
@@ -419,7 +419,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Manyosen tram runs daily on holiday timetable; Fujiko F. Fujio Gallery closes Dec 29 – Jan 3.',
       vibes: ['indoor', 'easy-transit'],
       mapPos: { x: 396, y: 432 },
-      image: 'assets/img/toyama-craft-glass.jpg',
+      image: 'assets/img/doraemon-tram.jpg',
       mapsQuery: 'Takaoka Station Manyosen Tram'
     },
 
@@ -444,7 +444,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Market stalls & restaurants typically CLOSED on Jan 1 (open Dec 31 shortened & reopen Jan 2!). Soyu Onsen stays OPEN on Jan 1 (often with special sunrise hours)!',
       vibes: ['iconic', 'food', 'onsen', 'photo'],
       mapPos: { x: 312, y: 266 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/himi-banyagai.jpg',
       mapsQuery: 'Himi Banyagai Toyama'
     },
     {
@@ -467,7 +467,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Fish auctions pause around Dec 30 – Jan 4 (port holiday); market retail closes Jan 1–2 and reopens ~Jan 3. Great for Dec 28–30 or Jan 4+!',
       vibes: ['iconic', 'food', 'indoor'],
       mapPos: { x: 438, y: 374 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/shinminato-crab.jpg',
       mapsQuery: 'Shinminato Kittokito Market Imizu Toyama'
     },
     {
@@ -490,7 +490,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Canals, bridges & Kaiwomaru waterfront park OPEN 24/7 (tall ship boarding & small cafes may close Dec 29 – Jan 3).',
       vibes: ['free', 'photo'],
       mapPos: { x: 422, y: 388 },
-      image: 'assets/img/kansui-park.jpg',
+      image: 'assets/img/uchikawa-canal.jpg',
       mapsQuery: 'Uchikawa Canal Imizu Toyama'
     },
 
@@ -538,7 +538,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Cruises normally OPERATE through winter including New Year’s (weather permitting; reduced winter sailings — verify exact departure times!).',
       vibes: ['iconic', 'photo', 'indoor'],
       mapPos: { x: 358, y: 622 },
-      image: 'assets/img/unazuki-shogawa.jpg',
+      image: 'assets/img/shogawa-cruise.jpg',
       mapsQuery: 'Shogawa Gorge Cruise Komaki Dam Toyama'
     },
     {
@@ -561,7 +561,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Zuisenji Temple & Yokaichi-dori street OPEN over New Year; individual artisan studios often close Dec 30 – Jan 3.',
       vibes: ['photo', 'hatsumode'],
       mapPos: { x: 332, y: 586 },
-      image: 'assets/img/gokayama-snow.jpg',
+      image: 'assets/img/inami-woodcarving.jpg',
       mapsQuery: 'Inami Zuisenji Temple Nanto Toyama'
     },
 
@@ -609,7 +609,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Closed during New Year holiday period (typically Dec 29 – Jan 3). Amazing pick for Dec 28 or Jan 4+!',
       vibes: ['food', 'indoor'],
       mapPos: { x: 368, y: 525 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/saburomaru-whisky.jpg',
       mapsQuery: 'Saburomaru Distillery Tonami Toyama'
     },
 
@@ -634,7 +634,7 @@ window.TOYAMA_DATA = {
       nyNote: 'Suwacho Street OPEN 24/7; Owara Museum & local washi shops typically close Dec 29 – Jan 3.',
       vibes: ['photo', 'free'],
       mapPos: { x: 482, y: 602 },
-      image: 'assets/img/historic-street.jpg',
+      image: 'assets/img/etchu-yatsuo.jpg',
       mapsQuery: 'Suwacho Street Etchu Yatsuo Toyama'
     },
 
@@ -659,7 +659,7 @@ window.TOYAMA_DATA = {
       nyNote: 'COMPLETELY CLOSED ALL WINTER. Admire Mt. Tateyama from Amaharashi Coast & Toyama City instead!',
       vibes: [],
       mapPos: { x: 752, y: 558 },
-      image: 'assets/img/hero-tateyama-bay.jpg',
+      image: 'assets/img/alpine-snow-wall.jpg',
       mapsQuery: 'Tateyama Kurobe Alpine Route'
     },
     {
@@ -682,7 +682,7 @@ window.TOYAMA_DATA = {
       nyNote: 'SUSPENDED FOR WINTER. Swap in Unazuki Onsen or Shogawa Gorge Heated Winter Cruise!',
       vibes: [],
       mapPos: { x: 806, y: 374 },
-      image: 'assets/img/unazuki-shogawa.jpg',
+      image: 'assets/img/kurobe-trolley.jpg',
       mapsQuery: 'Kurobe Gorge Railway Unazuki'
     },
     {
@@ -705,7 +705,7 @@ window.TOYAMA_DATA = {
       nyNote: 'SUSPENDED FOR WINTER. Ride the Portram tram to Iwase instead!',
       vibes: [],
       mapPos: { x: 536, y: 382 },
-      image: 'assets/img/toyama-craft-glass.jpg',
+      image: 'assets/img/canal-lock-winter.jpg',
       mapsQuery: 'Fugan Suijo Line Toyama'
     },
     {
@@ -728,7 +728,7 @@ window.TOYAMA_DATA = {
       nyNote: 'SPRING ONLY. Enjoy peak-season Himi Kan-buri & Red Snow Crab instead!',
       vibes: [],
       mapPos: { x: 646, y: 356 },
-      image: 'assets/img/toyama-cuisine.jpg',
+      image: 'assets/img/firefly-squid-bay.jpg',
       mapsQuery: 'Hotaruika Museum Namerikawa Toyama'
     }
   ],

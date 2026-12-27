@@ -1,8 +1,8 @@
 {
   "name": "Toyama Guide",
   "kind": "site",
-  "version": "1.0.0",
-  "phase": "Live interactive 2N/3D Toyama winter guide",
+  "version": "1.1.0",
+  "phase": "Live 2N/3D Toyama guide (29 unique bespoke photos)",
   "icon": "assets/icons/icon-256.png",
   "launch": [
     {

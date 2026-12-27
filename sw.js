@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toyama-guide-v1';
+const CACHE_NAME = 'toyama-guide-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -7,13 +7,37 @@ const ASSETS = [
   './js/app.js',
   './manifest.json',
   './assets/icons/master.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-256.png',
   './assets/img/hero-tateyama-bay.jpg',
   './assets/img/gokayama-snow.jpg',
   './assets/img/toyama-cuisine.jpg',
   './assets/img/toyama-craft-glass.jpg',
   './assets/img/unazuki-shogawa.jpg',
   './assets/img/kansui-park.jpg',
-  './assets/img/historic-street.jpg'
+  './assets/img/historic-street.jpg',
+  './assets/img/tad-museum.jpg',
+  './assets/img/hie-shrine.jpg',
+  './assets/img/ikeda-apothecary.jpg',
+  './assets/img/toyama-castle.jpg',
+  './assets/img/city-hall-view.jpg',
+  './assets/img/toyama-marche.jpg',
+  './assets/img/masuizumi-sake.jpg',
+  './assets/img/zuiryuji-temple.jpg',
+  './assets/img/kanayamachi.jpg',
+  './assets/img/takaoka-daibutsu.jpg',
+  './assets/img/doraemon-tram.jpg',
+  './assets/img/himi-banyagai.jpg',
+  './assets/img/shinminato-crab.jpg',
+  './assets/img/uchikawa-canal.jpg',
+  './assets/img/shogawa-cruise.jpg',
+  './assets/img/inami-woodcarving.jpg',
+  './assets/img/saburomaru-whisky.jpg',
+  './assets/img/etchu-yatsuo.jpg',
+  './assets/img/alpine-snow-wall.jpg',
+  './assets/img/kurobe-trolley.jpg',
+  './assets/img/canal-lock-winter.jpg',
+  './assets/img/firefly-squid-bay.jpg'
 ];
 
 self.addEventListener('install', (event) => {
