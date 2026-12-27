@@ -38,6 +38,10 @@
   let searchQuery = '';
   let sortBy = 'priority';
   let activeFoodFilter = 'all';
+  let activeScenario = 'clearJan1';
+  let activeDayMapFilter = 'all';
+  let lightboxItems = [];
+  let lightboxIdx = 0;
   let undoStack = [];
   let toastTimer = null;
 
@@ -600,6 +604,20 @@
 
         <p style="margin:0;font-size:0.96rem;color:var(--ink-soft);">${escapeHtml(p.summary)}</p>
 
+        ${getPlacePhotos(p.id).length > 1 ? `
+          <div>
+            <span class="section-kicker" style="margin-bottom:0.45rem;">MORE REAL PHOTOS (TAP TO ENLARGE)</span>
+            <div class="detail-gallery-strip">
+              ${getPlacePhotos(p.id).map((ph, pIdx) => `
+                <button class="mini-gallery-thumb" data-open-lb="${p.id}:${pIdx}">
+                  <img src="${ph.src}" alt="${escapeHtml(ph.caption)}" loading="lazy">
+                  <span>${escapeHtml(ph.caption)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         <div class="detail-callout">
           <strong>❄ Why in Winter &amp; New Year Notes:</strong><br>
           ${escapeHtml(p.whyWinter)} <strong>${escapeHtml(p.nyNote)}</strong>
@@ -711,30 +729,77 @@
     return lines.join('\n');
   }
 
-  /* ======================== CUSTOM 3-DAY SHORTLIST ROUTE ======================== */
+  /* ======================== PHOTO GALLERY HELPER & LIGHTBOX ======================== */
+  function getPlacePhotos(placeId) {
+    const p = placeMap[placeId];
+    if (!p) return [];
+    const list = [{
+      src: p.image,
+      caption: p.name,
+      credit: p.photoCredit || 'Wikimedia Commons',
+      url: p.photoUrl || ''
+    }];
+    if (Array.isArray(p.gallery)) {
+      p.gallery.forEach((g) => list.push(g));
+    }
+    return list;
+  }
+
+  function openLightbox(items, idx = 0) {
+    if (!items || !items.length) return;
+    lightboxItems = items;
+    lightboxIdx = (idx + items.length) % items.length;
+    renderLightbox();
+    document.getElementById('photoLightbox').hidden = false;
+  }
+
+  function renderLightbox() {
+    const cur = lightboxItems[lightboxIdx];
+    if (!cur) return;
+    document.getElementById('lbImg').src = cur.src;
+    document.getElementById('lbImg').alt = cur.caption || '';
+    document.getElementById('lbCaption').textContent = `${cur.caption || ''} (${lightboxIdx + 1} / ${lightboxItems.length})`;
+    document.getElementById('lbCredit').textContent = cur.credit ? `Real photo: ${cur.credit}` : '';
+    document.getElementById('lbPrev').hidden = lightboxItems.length <= 1;
+    document.getElementById('lbNext').hidden = lightboxItems.length <= 1;
+  }
+
+  function closeLightbox() {
+    document.getElementById('photoLightbox').hidden = true;
+  }
+
+  function renderScenarioSwitcher() {
+    const R = window.CUSTOM_ROUTE;
+    const scList = Object.values(R.scenarios);
+    const cur = R.scenarios[activeScenario] || scList[0];
+    return `
+      <div class="scenario-bar">
+        <span class="section-kicker">WEATHER-FLEXIBLE SWITCHBOARD · CHECK SKY FORECAST &amp; FLIP ANYTIME</span>
+        <div class="scenario-tabs">
+          ${scList.map((sc) => `
+            <button class="scenario-btn ${sc.id === cur.id ? 'active' : ''}" data-set-scenario="${sc.id}">
+              <strong>${sc.id === 'clearJan1' ? '☀ ' : '❄ '}${escapeHtml(sc.label)}</strong>
+              <span>${sc.id === 'clearJan1' ? 'Amaharashi Coast on Jan 1 afternoon (front-lit Alps!) · Unazuki Onsen Jan 2 AM' : 'Snowy Zuiryuji on Jan 1 · Unazuki AM + Clear Amaharashi on Jan 2 afternoon'}</span>
+            </button>
+          `).join('')}
+        </div>
+        <p class="scenario-summary">${escapeHtml(cur.summary)}</p>
+      </div>
+    `;
+  }
+
+  /* ======================== CUSTOM DEC 31 – JAN 2 ROUTE ======================== */
   function renderCustomRoute() {
     const container = document.getElementById('customRouteContainer');
     const R = window.CUSTOM_ROUTE;
     if (!container || !R) return;
+    const sc = R.scenarios[activeScenario] || R.scenarios.clearJan1;
 
-    const optionsHtml = R.driverVerdict.options.map((o, idx) => `
-      <div class="route-opt-card ${idx === 0 ? 'recommended' : (idx === 2 ? 'caution' : '')}">
-        <span class="route-opt-badge">${escapeHtml(o.badge)}</span>
-        <h4>${escapeHtml(o.mode)}</h4>
-        <div class="route-cost-row">
-          <span class="route-cost-pill">1 person: ${escapeHtml(o.costPerPerson)}</span>
-          <span class="route-cost-pill">2 people: ${escapeHtml(o.costTwoPeople)}</span>
-        </div>
-        <div class="muted" style="font-size:0.78rem;"><strong>Winter driving stress:</strong> ${escapeHtml(o.stress)}</div>
-        <p style="margin:0;font-size:0.83rem;color:var(--ink-soft);">${escapeHtml(o.notes)}</p>
-      </div>
-    `).join('');
-
-    const daysHtml = R.days.map((d) => `
+    const daysHtml = sc.days.map((d) => `
       <article class="route-day-block">
         <div class="route-day-head" style="background:linear-gradient(135deg, #132235, ${d.corridorColor});">
           <div>
-            <span class="day-kicker">${escapeHtml(d.corridor)}</span>
+            <span class="day-kicker">${escapeHtml(d.dateLabel)} · ${escapeHtml(d.corridor)}</span>
             <h3>${escapeHtml(d.title)}</h3>
             <p class="day-subtitle">${escapeHtml(d.paceNote)}</p>
           </div>
@@ -745,25 +810,43 @@
         </div>
 
         <div class="route-timeline">
-          ${d.stops.map((s) => `
-            <div class="route-step ${s.isCore ? 'is-core' : ''}">
-              <div class="route-step-media" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>
-                <img src="${s.img}" alt="${escapeHtml(s.name)}" loading="lazy">
-                <span class="route-step-time">${escapeHtml(s.time)}</span>
+          ${d.stops.map((s) => {
+            const photos = s.placeId ? getPlacePhotos(s.placeId) : [];
+            const galleryStrip = photos.length > 1 ? `
+              <div class="mini-gallery">
+                ${photos.slice(0, 4).map((ph, pIdx) => `
+                  <button class="mini-gallery-thumb" data-open-lb="${s.placeId}:${pIdx}" title="View full photo: ${escapeHtml(ph.caption)}">
+                    <img src="${ph.src}" alt="${escapeHtml(ph.caption)}" loading="lazy">
+                    <span>${escapeHtml(ph.caption)}</span>
+                  </button>
+                `).join('')}
               </div>
-              <div class="route-step-body">
-                <div class="route-step-top">
-                  <h4 class="route-step-title" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>${escapeHtml(s.name)}</h4>
-                  <span class="route-core-badge">${escapeHtml(s.badge)}</span>
+            ` : '';
+
+            return `
+              <div class="route-step ${s.isCore ? 'is-core' : ''}">
+                <div class="route-step-media" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>
+                  <img src="${s.img || 'assets/img/toyama-marche.jpg'}" alt="${escapeHtml(s.name)}" loading="lazy">
+                  <span class="route-step-time">${escapeHtml(s.time)}</span>
                 </div>
-                <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(s.detail)}</p>
-                <div class="route-meta-boxes">
-                  <div class="route-mini-box"><strong>🚆 How to get there:</strong> ${escapeHtml(s.transit)}</div>
-                  <div class="route-mini-box"><strong>💴 Est. Cost:</strong> ${escapeHtml(s.cost)}</div>
+                <div class="route-step-body">
+                  <div class="route-step-top">
+                    <h4 class="route-step-title" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>${s.num}. ${escapeHtml(s.name)}</h4>
+                    <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                      <span class="dwell-pill">⏱ ${escapeHtml(s.dwell)}</span>
+                      <span class="route-core-badge">${escapeHtml(s.badge)}</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(s.detail)}</p>
+                  <div class="route-meta-boxes">
+                    <div class="route-mini-box"><strong>🚆 Transit:</strong> ${escapeHtml(s.transit)}</div>
+                    <div class="route-mini-box"><strong>💴 Est. Cost:</strong> ${escapeHtml(s.cost)}</div>
+                  </div>
+                  ${galleryStrip}
                 </div>
               </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </article>
     `).join('');
@@ -771,57 +854,258 @@
     container.innerHTML = `
       <div class="section-intro">
         <div>
-          <span class="section-kicker">TAILORED FROM YOUR 5-SPOT SHORTLIST</span>
-          <h2 class="section-title">${escapeHtml(R.title)}</h2>
-          <p class="section-sub">${escapeHtml(R.subtitle)}</p>
+          <span class="section-kicker">REVISED FOR DEC 31 (14:00 ARRIVAL) – JAN 2 · NO RENTAL CAR</span>
+          <h2 class="section-title">Your Flexible 3-Day Toyama Schedule</h2>
+          <p class="section-sub">Realistic dwell times (2h chill after arrival, ~1h Kansui Park, 25m Shogawa boat, ~1h15m Ainokura, ~1h afternoon Amaharashi, ~2h Unazuki Onsen) using Train + Bus + 1 pro-driven taxi. Tap any photo below to inspect full multi-angle real views!</p>
         </div>
         <div class="planner-export-btns">
-          <button class="btn btn-primary" id="btnApplyCustomRoute">✨ Load Into Editable 3-Day Plan</button>
-          <button class="btn btn-outline" id="btnCopyCustomRoute">📋 Copy Route &amp; Costs</button>
+          <button class="btn btn-primary" data-jump="daymaps">🗺 Open Day-by-Day Maps</button>
+          <button class="btn btn-outline" id="btnApplyCustomRoute">✨ Load Into Planner</button>
+          <button class="btn btn-outline" id="btnCopyCustomRoute">📋 Copy Schedule</button>
         </div>
       </div>
 
-      <div class="route-verdict-box">
-        <span class="section-kicker">RENTAL CAR VS PUBLIC TRANSIT · HONEST WINTER VERDICT</span>
-        <h3>${escapeHtml(R.driverVerdict.headline)}</h3>
-        <p style="margin:0;color:var(--ink-soft);max-width:860px;">${escapeHtml(R.driverVerdict.summary)}</p>
-        <div class="route-options-grid">${optionsHtml}</div>
-      </div>
-
-      <div class="corridor-diagram">
-        <span class="section-kicker">ZERO-BACKTRACKING HUB STRATEGY · BASE AT TOYAMA STATION</span>
-        <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">Keep <strong>one hotel near Toyama Station</strong> both nights so you never haul suitcases through snow. Each day radiates along a single compass corridor — and <strong>swap Day 2 &amp; Day 3</strong> to put Amaharashi Coast on your clearest blue-sky morning!</p>
-        <div class="corridor-grid">
-          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#7a4988);">
-            <span>DAY 1 · EAST + CITY HUB</span>
-            <strong>Unazuki Onsen → Kansui Park</strong>
-            <small>100% easy train (~50m) + 9m walk · Night lights</small>
-          </div>
-          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#3c6e47);">
-            <span>DAY 2 · SOUTHWEST SNOW VALLEY</span>
-            <strong>Shogawa Cruise → 20m Taxi → Gokayama</strong>
-            <small>Both sit in the same valley · Direct bus home</small>
-          </div>
-          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#1d4f7a);">
-            <span>DAY 3 · NORTHWEST COAST</span>
-            <strong>Amaharashi Coast → Himi / Zuiryuji</strong>
-            <small>100% scenic train (¥630) · Masuzushi send-off</small>
-          </div>
+      <div class="trip-facts-strip">
+        <div class="trip-fact-card">
+          <span>Transport Mode</span>
+          <strong>🚆 ${escapeHtml(R.tripMeta.transportMode)}</strong>
+        </div>
+        <div class="trip-fact-card">
+          <span>3-Day Transit Estimate</span>
+          <strong>💴 ${escapeHtml(R.tripMeta.totalTransit1P)} <small class="muted">(${escapeHtml(R.tripMeta.totalTransit2P)})</small></strong>
+        </div>
+        <div class="trip-fact-card">
+          <span>Critical Holiday Notes</span>
+          <strong style="font-size:0.83rem;font-weight:600;color:var(--ink-soft);">${escapeHtml(R.tripMeta.sunsetNote)}</strong>
         </div>
       </div>
 
+      ${renderScenarioSwitcher()}
       ${daysHtml}
+    `;
+  }
+
+  /* ======================== DAY-BY-DAY ROUTE MAPS VIEW ======================== */
+  function buildDaySvg(day) {
+    const vbParts = (day.mapViewBox || '120 190 760 560').split(/\s+/).map(Number);
+    const sc = Math.max(0.55, Math.min(1.15, (vbParts[2] || 520) / 540));
+
+    const modeStyle = {
+      shinkansen: { stroke: '#c89b3c', dash: `${9*sc} ${5*sc}`, width: 4.2*sc, emoji: '🚄' },
+      train:      { stroke: '#1d4f7a', dash: 'none',            width: 3.8*sc, emoji: '🚆' },
+      bus:        { stroke: '#2f6b48', dash: `${7*sc} ${4.5*sc}`, width: 3.8*sc, emoji: '🚌' },
+      taxi:       { stroke: '#c8422b', dash: `${4*sc} ${3.5*sc}`, width: 4.4*sc, emoji: '🚕' },
+      walk:       { stroke: '#64748b', dash: `${3*sc} ${3.5*sc}`, width: 3.2*sc, emoji: '🚶' }
+    };
+
+    const stopByNum = Object.fromEntries(day.stops.map((s) => [s.num, s]));
+
+    // Draw curved legs with arrowheads and proportionally scaled midpoint pill badges
+    const legsSvg = day.legs.map((leg, idx) => {
+      const a = stopByNum[leg.from];
+      const b = stopByNum[leg.to];
+      if (!a || !b) return '';
+      const st = modeStyle[leg.mode] || modeStyle.train;
+      const x1 = a.mapPos.x, y1 = a.mapPos.y;
+      const x2 = b.mapPos.x, y2 = b.mapPos.y;
+      const dx = x2 - x1, dy = y2 - y1;
+      const dist = Math.hypot(dx, dy) || 1;
+      const curve = (idx % 2 === 0 ? 1 : -1) * Math.min(54 * sc, Math.max(18 * sc, dist * 0.22));
+      const mx = (x1 + x2) / 2 - (dy / dist) * curve;
+      const my = (y1 + y2) / 2 + (dx / dist) * curve;
+
+      const lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2;
+      const ly = 0.25 * y1 + 0.5 * my + 0.25 * y2;
+      const pillText = `${st.emoji} ${leg.time} · ${leg.cost}`;
+      const fSize = 8.4 * sc;
+      const pillH = 18 * sc;
+      const pillW = Math.max(66 * sc, pillText.length * 4.9 * sc + 12 * sc);
+
+      return `
+        <path d="M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}"
+              fill="none" stroke="${st.stroke}" stroke-width="${st.width}"
+              ${st.dash !== 'none' ? `stroke-dasharray="${st.dash}"` : ''}
+              stroke-linecap="round" marker-end="url(#arrow-${day.dayNum}-${leg.mode})" opacity="0.95" />
+        <g transform="translate(${lx}, ${ly})">
+          <rect x="${-pillW / 2}" y="${-pillH / 2}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="rgba(13,24,38,0.92)" stroke="${st.stroke}" stroke-width="${1.2 * sc}"/>
+          <text y="${fSize * 0.35}" text-anchor="middle" fill="#fff" font-size="${fSize}" font-weight="600" font-family="IBM Plex Mono, monospace">${escapeHtml(pillText)}</text>
+        </g>
+      `;
+    }).join('');
+
+    // Draw numbered stop markers & proportionally scaled readable name pills
+    const stopsSvg = day.stops.map((s) => {
+      const fill = s.isCore ? '#c8422b' : '#163a5f';
+      const ring = s.isCore ? '#f4c542' : '#ffffff';
+      const shortName = s.name
+        .replace('Arrive Toyama Station & Check-In / Decompress', 'Toyama Station (Hotel)')
+        .replace('Fugan Canal Kansui Park & Scenic Starbucks', 'Kansui Park & Starbucks')
+        .replace('Early NYE Dinner (Before 18:00 Closures!)', 'Toyama Marche Dinner')
+        .replace('Midnight Hatsumode at Hie Shrine', 'Hie Shrine (Optional)')
+        .replace('Toyama Sta. → Shin-Takaoka → Komaki Port', 'Toyama Station (Start)')
+        .replace('Shogawa Gorge Winter Boat Cruise (Nagasaki Bridge)', 'Shogawa 10:20 Boat')
+        .replace('Shogawa Gorge Winter Boat Cruise', 'Shogawa 10:20 Boat')
+        .replace('Gokayama UNESCO Village (Ainokura)', 'Gokayama Ainokura')
+        .replace('Amaharashi Coast & Onnaiwa Rock', 'Amaharashi Coast')
+        .replace('Unazuki Onsen Snow-View Rotenburo & Red Bridge', 'Unazuki Onsen')
+        .replace('National Treasure Zuiryuji Temple (Open Jan 1!)', 'Zuiryuji Temple')
+        .replace('Back at Toyama Station · Kan-buri Lunch & Masuzushi Bento', 'Toyama Station (Finish)')
+        .slice(0, 24);
+
+      const r = 11 * sc;
+      const fNum = 10 * sc;
+      const fLbl = 8.8 * sc;
+      const lblH = 16.5 * sc;
+      const lblW = Math.max(70 * sc, shortName.length * 5.2 * sc + 12 * sc);
+      const labelY = s.num === 2 ? -(r + lblH * 0.72) : (r + lblH * 0.78);
+
+      return `
+        <g transform="translate(${s.mapPos.x}, ${s.mapPos.y})" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>
+          ${s.isCore ? `<circle r="${r * 1.48}" fill="rgba(244,197,66,0.34)" />` : ''}
+          <circle r="${r}" fill="${fill}" stroke="${ring}" stroke-width="${2.4 * sc}" />
+          <text y="${fNum * 0.36}" text-anchor="middle" fill="#fff" font-size="${fNum}" font-weight="700" font-family="IBM Plex Mono, monospace">${s.num}</text>
+          <rect x="${-lblW / 2}" y="${labelY - lblH / 2}" width="${lblW}" height="${lblH}" rx="${4.5 * sc}" fill="rgba(255,255,255,0.95)" stroke="rgba(19,34,53,0.24)" stroke-width="${1 * sc}"/>
+          <text y="${labelY + fLbl * 0.35}" text-anchor="middle" fill="#132235" font-size="${fLbl}" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+        </g>
+      `;
+    }).join('');
+
+    const markers = Object.entries(modeStyle).map(([m, st]) => `
+      <marker id="arrow-${day.dayNum}-${m}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="${st.stroke}"/>
+      </marker>
+    `).join('');
+
+    return `
+      <svg viewBox="${day.mapViewBox || '120 190 760 560'}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route map for Day ${day.dayNum}">
+        <defs>
+          <linearGradient id="dmSea-${day.dayNum}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--map-sea-deep)"/>
+            <stop offset="100%" stop-color="var(--map-sea-shallow)"/>
+          </linearGradient>
+          ${markers}
+        </defs>
+        <rect x="-260" y="0" width="1480" height="820" fill="url(#dmSea-${day.dayNum})"/>
+        <path d="M-260,0 L285,0 L315,75 L340,165 L322,235 L335,295 L370,348 L430,378 L535,342 L615,358 L695,315 L775,245 L885,190 L1220,145 L1220,820 L-260,820 Z" fill="var(--map-land)" stroke="var(--map-coast)" stroke-width="2.2"/>
+        <!-- Rivers -->
+        <path d="M265,755 Q310,685 358,622 Q390,545 432,378" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+        <path d="M510,755 Q522,640 538,465 Q538,400 534,342" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+        <path d="M845,455 Q795,380 766,318 Q735,280 715,245" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+        <!-- Subtle rail reference -->
+        <path d="M180,535 Q310,492 396,472 Q475,450 542,434 Q640,395 726,332 Q810,275 930,210" fill="none" stroke="#c89b3c" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35"/>
+        <!-- Area Watermarks -->
+        <text x="520" y="295" class="map-water-label" text-anchor="middle" opacity="0.7" style="font-size:15px;">TOYAMA BAY · 富山湾</text>
+        <text x="392" y="454" class="map-area-label">TAKAOKA</text>
+        <text x="558" y="446" class="map-area-label">TOYAMA STA.</text>
+        <text x="232" y="725" class="map-area-label">GOKAYAMA</text>
+        <text x="772" y="296" class="map-area-label">UNAZUKI</text>
+        ${legsSvg}
+        ${stopsSvg}
+      </svg>
+    `;
+  }
+
+  function renderDayMaps() {
+    const container = document.getElementById('dayMapsContainer');
+    const R = window.CUSTOM_ROUTE;
+    if (!container || !R) return;
+    const sc = R.scenarios[activeScenario] || R.scenarios.clearJan1;
+
+    const shownDays = activeDayMapFilter === 'all'
+      ? sc.days
+      : sc.days.filter((d) => String(d.dayNum) === activeDayMapFilter);
+
+    const modeEmoji = { shinkansen: '🚄', train: '🚆', bus: '🚌', taxi: '🚕', walk: '🚶' };
+
+    const cardsHtml = shownDays.map((d) => {
+      const stopByNum = Object.fromEntries(d.stops.map((s) => [s.num, s]));
+      return `
+        <article class="daymap-card">
+          <div class="route-day-head" style="background:linear-gradient(135deg, #132235, ${d.corridorColor});">
+            <div>
+              <span class="day-kicker">${escapeHtml(d.dateLabel)} · ${escapeHtml(d.corridor)}</span>
+              <h3>${escapeHtml(d.title)}</h3>
+            </div>
+            <div class="route-day-costs">
+              <span class="route-day-cost-tag">🚆 ${escapeHtml(d.estTransitCost)}</span>
+            </div>
+          </div>
+
+          <div class="daymap-split">
+            <div class="daymap-canvas">${buildDaySvg(d)}</div>
+            <div class="daymap-sidebar">
+              <span class="section-kicker" style="margin:0;">STOPS &amp; DWELL TIMES (TAP ANY SPOT FOR PHOTOS)</span>
+              ${d.stops.map((s) => `
+                <div class="map-stop-row ${s.isCore ? 'is-core' : ''}" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>
+                  <span class="stop-badge-num">${s.num}</span>
+                  <div style="min-width:0;flex:1;">
+                    <strong style="display:block;font-size:0.88rem;line-height:1.2;">${escapeHtml(s.name)}</strong>
+                    <span class="muted" style="font-size:0.74rem;">${escapeHtml(s.time)} · ⏱ ${escapeHtml(s.dwell)}</span>
+                  </div>
+                  ${s.placeId ? '<span class="tiny-btn">Photos ↗</span>' : ''}
+                </div>
+              `).join('')}
+
+              <span class="section-kicker" style="margin:0.45rem 0 0;">TRANSIT LEGS &amp; COSTS</span>
+              ${d.legs.map((leg) => {
+                const a = stopByNum[leg.from];
+                const b = stopByNum[leg.to];
+                return `
+                  <div class="map-leg-row mode-${leg.mode}">
+                    <div class="map-leg-top">
+                      <span>${modeEmoji[leg.mode] || '🚆'} Stop ${leg.from} → Stop ${leg.to}</span>
+                      <span style="font-family:var(--font-mono);font-size:0.74rem;">${escapeHtml(leg.time)} · ${escapeHtml(leg.cost)}</span>
+                    </div>
+                    <div class="muted" style="font-size:0.78rem;">${escapeHtml(leg.label)} (${escapeHtml((a?.name || '').split(' ')[0])} → ${escapeHtml((b?.name || '').split(' ')[0])})</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="section-intro">
+        <div>
+          <span class="section-kicker">VISUAL DAY-BY-DAY ROUTE MAPS · 各日の移動マップ</span>
+          <h2 class="section-title">Every Stop &amp; Transit Leg Mapped Clearly</h2>
+          <p class="section-sub">See exactly how each day flows across Toyama Prefecture with zero wasted backtracking. Switch weather scenarios anytime to compare Jan 1 vs Jan 2 layouts.</p>
+        </div>
+      </div>
+
+      ${renderScenarioSwitcher()}
+
+      <div class="daymap-controls">
+        <div class="daymap-day-pills">
+          <button class="chip ${activeDayMapFilter === 'all' ? 'active' : ''}" data-daymap-filter="all">All 3 Days</button>
+          ${sc.days.map((d) => `
+            <button class="chip ${activeDayMapFilter === String(d.dayNum) ? 'active' : ''}" data-daymap-filter="${d.dayNum}">Day ${d.dayNum} · ${escapeHtml(d.dateLabel.split('(')[0].trim())}</button>
+          `).join('')}
+        </div>
+        <div class="daymap-legend">
+          <span><i class="leg-swatch swatch-shinkansen"></i>Shinkansen</span>
+          <span><i class="leg-swatch swatch-train"></i>Local Train</span>
+          <span><i class="leg-swatch swatch-bus"></i>Bus</span>
+          <span><i class="leg-swatch swatch-taxi"></i>Taxi</span>
+          <span><i class="leg-swatch swatch-walk"></i>Walk</span>
+        </div>
+      </div>
+
+      ${cardsHtml}
     `;
   }
 
   function buildCustomRouteMarkdown() {
     const R = window.CUSTOM_ROUTE;
-    const lines = ['# Toyama 3-Day Shortlist Itinerary (No Winter Driving Needed)', '', `> ${R.driverVerdict.headline}`, ''];
-    R.days.forEach((d) => {
-      lines.push(`## ${d.title}`);
+    const sc = R.scenarios[activeScenario] || R.scenarios.clearJan1;
+    const lines = [`# Toyama Flexible 3-Day Plan (${R.tripMeta.dates})`, `## ${sc.label}`, `> ${R.tripMeta.transportMode} | ${R.tripMeta.totalTransit1P} (${R.tripMeta.totalTransit2P})`, ''];
+    sc.days.forEach((d) => {
+      lines.push(`### ${d.dateLabel} — ${d.title}`);
       lines.push(`*Transit: ${d.estTransitCost} | Entry/Food: ${d.estActivityCost}*`);
       d.stops.forEach((s) => {
-        lines.push(`- **${s.time} — ${s.name}** (${s.badge})`);
+        lines.push(`- **${s.time} (${s.dwell}) — ${s.name}** [${s.badge}]`);
         lines.push(`  - Transit: ${s.transit}`);
         lines.push(`  - Cost: ${s.cost}`);
       });
@@ -836,6 +1120,7 @@
     renderCounters();
     renderExplore();
     renderCustomRoute();
+    renderDayMaps();
     renderPlanner();
     renderFood();
     renderSurvival();
@@ -1024,10 +1309,22 @@
       e.target.value = '';
     });
 
-    // Modal close & toast undo
+    // Modal close, lightbox & toast undo
     document.getElementById('btnCloseDetail').addEventListener('click', closeDetailModal);
     document.getElementById('detailModal').addEventListener('click', (e) => {
       if (e.target.id === 'detailModal') closeDetailModal();
+    });
+    document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('photoLightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'photoLightbox') closeLightbox();
+    });
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+      renderLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+      renderLightbox();
     });
     document.getElementById('toastUndo').addEventListener('click', undoLastDismiss);
 
@@ -1200,32 +1497,48 @@
       }
 
       if (e.target.closest('#btnApplyCustomRoute')) {
-        state.days = [
-          {
-            title: 'Day 1 · Arrival, Unazuki Onsen & Kansui Park Lights',
-            subtitle: 'East Corridor by easy train + evening illuminated canal walk',
-            placeIds: ['toyama-marche', 'unazuki-onsen', 'kansui-park'],
-            notes: state.days[0]?.notes || 'Base near Toyama Station. If arriving after 14:00, move Unazuki to Day 3 morning.'
-          },
-          {
-            title: 'Day 2 · Shogawa Snow Cruise & Gokayama Ainokura',
-            subtitle: 'Southwest Snow Valley · Bus → Cruise → 20m Taxi → Ainokura → World Heritage Bus',
-            placeIds: ['shogawa-cruise', 'gokayama-ainokura'],
-            notes: state.days[1]?.notes || 'Ask Shogawa cruise ticket desk to call taxi to Ainokura (~¥6-8k/car). Swap Day 2 & 3 if Day 2 is crystal-clear blue sky!'
-          },
-          {
-            title: 'Day 3 · Amaharashi Coast Alps View + Optional Himi/Zuiryuji',
-            subtitle: 'Northwest Coastal Train (¥630) + Masuzushi bento before departure',
-            placeIds: ['amaharashi-coast', 'himi-banyagai', 'zuiryuji-temple'],
-            notes: state.days[2]?.notes || 'Photograph return Himi Line timetable at Amaharashi Sta. Himi Banya-gai closed Jan 1 (do Zuiryuji instead!).'
-          }
-        ];
+        const sc = window.CUSTOM_ROUTE.scenarios[activeScenario] || window.CUSTOM_ROUTE.scenarios.clearJan1;
+        state.days = sc.days.map((d, i) => ({
+          title: `${d.dateLabel} · ${d.title.split('·').slice(1).join('·').trim()}`,
+          subtitle: d.paceNote,
+          placeIds: [...new Set(d.stops.map((s) => s.placeId).filter(Boolean))],
+          notes: state.days[i]?.notes || ''
+        }));
         const needed = new Set(state.days.flatMap((d) => d.placeIds));
         state.dismissedPlaces = state.dismissedPlaces.filter((id) => !needed.has(id));
         saveState();
         renderAll();
         switchView('planner', true);
-        showToast('Loaded your custom 5-spot shortlist route into the 3-Day Planner!');
+        showToast(`Loaded "${sc.shortLabel}" into your editable 3-Day Planner!`);
+        return;
+      }
+
+      const scBtn = e.target.closest('[data-set-scenario]');
+      if (scBtn) {
+        activeScenario = scBtn.dataset.setScenario;
+        renderCustomRoute();
+        renderDayMaps();
+        showToast(`Switched to ${window.CUSTOM_ROUTE.scenarios[activeScenario].shortLabel}`);
+        return;
+      }
+
+      const dmBtn = e.target.closest('[data-daymap-filter]');
+      if (dmBtn) {
+        activeDayMapFilter = dmBtn.dataset.daymapFilter;
+        renderDayMaps();
+        return;
+      }
+
+      const lbBtn = e.target.closest('[data-open-lb]');
+      if (lbBtn) {
+        const [pid, idxStr] = lbBtn.dataset.openLb.split(':');
+        openLightbox(getPlacePhotos(pid), Number(idxStr) || 0);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        switchView(jumpBtn.dataset.jump, true);
         return;
       }
 
@@ -1278,8 +1591,15 @@
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeLightbox();
         closeDetailModal();
         document.getElementById('dismissedDrawer').hidden = true;
+      } else if (!document.getElementById('photoLightbox').hidden && e.key === 'ArrowRight') {
+        lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+        renderLightbox();
+      } else if (!document.getElementById('photoLightbox').hidden && e.key === 'ArrowLeft') {
+        lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+        renderLightbox();
       } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
         switchView('explore');
@@ -1310,5 +1630,7 @@
   renderAll();
   if (location.hash === '#route') {
     switchView('route', false);
+  } else if (location.hash === '#daymaps') {
+    switchView('daymaps', false);
   }
 })();

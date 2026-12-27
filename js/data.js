@@ -121,6 +121,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/kansui-park.jpg',
       photoCredit: 'えむかとー (Public domain) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Fugan-unga_Kansui_Park_013.jpg',
+      gallery: [{"src": "assets/img/gallery/kansui-2.jpg", "caption": "Waterfront Glass Starbucks", "credit": "タチヤマカムイ (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Starbucks_Toyama_Canal_Park.jpg"}, {"src": "assets/img/gallery/kansui-3.jpg", "caption": "Wide Canal & Tenmon Bridge", "credit": "くろふね (CC BY 4.0)", "url": "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A9%E9%81%8B%E6%B2%B3%E7%92%B0%E6%B0%B4%E5%85%AC%E5%9C%9220230311-IMG_5837.jpg"}, {"src": "assets/img/gallery/kansui-4.jpg", "caption": "Canal Lawn & Café View", "credit": "さかおり (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Starbucks_Toyama_Kansui_park.jpg"}],
       mapsQuery: 'Fugan Canal Kansui Park Toyama'
     },
     {
@@ -171,6 +172,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/hie-shrine.jpg',
       photoCredit: 'nnh (Public domain) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama-Hie-jinja_haiden.jpeg',
+      gallery: [{"src": "assets/img/gallery/hie-2.jpg", "caption": "Hie Shrine Main Torii Entrance", "credit": "nnh (Public domain)", "url": "https://commons.wikimedia.org/wiki/File:Hie_Shrine_in_Toyama_city_Torii.jpg"}, {"src": "assets/img/gallery/hie-3.jpg", "caption": "Hie Shrine Illuminated at Night", "credit": "kiwa dokokano (CC BY-SA 3.0)", "url": "https://commons.wikimedia.org/wiki/File:Hie_Shrine_in_Toyama_city_Shaden_at_night.jpg"}],
       mapsQuery: 'Toyama Hie Shrine Sanno'
     },
     {
@@ -271,6 +273,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/toyama-marche.jpg',
       photoCredit: 'Wpcpey (CC BY 4.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Station_%E3%81%8D%E3%81%A8%E3%81%8D%E3%81%A8%E5%B8%82%E5%A0%B4%E3%81%A8%E3%82%84%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7_2017.jpg',
+      gallery: [{"src": "assets/img/gallery/marche-2.jpg", "caption": "Nishicho Taiki Toyama Black Ramen", "credit": "Totti (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Toyama_Black_Daiki.jpg"}, {"src": "assets/img/gallery/marche-3.jpg", "caption": "Toyama Station Marche Entrance", "credit": "Rebirth10 (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Kito-Kito_Hiroba_Toyamarusye.jpg"}],
       mapsQuery: 'Toyama Marche Toyama Station'
     },
 
@@ -350,6 +353,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/amaharashi-coast.jpg',
       photoCredit: 'DD51612 at Japanese Wikipedia (CC BY 3.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Himi-line-amaharashi.jpg',
+      gallery: [{"src": "assets/img/gallery/amaharashi-2.jpg", "caption": "3,000m Snowy Tateyama Alps & Onna-iwa", "credit": "shiro524 (CC BY-SA 3.0)", "url": "https://commons.wikimedia.org/wiki/File:Tateyama_Mountains_and_Onna-iwa_viewed_from_Amaharashi_Coast_20190309134344.jpg"}, {"src": "assets/img/gallery/amaharashi-3.jpg", "caption": "Coastal Promenade & Distant Alps", "credit": "Smiley.toerist (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Amaharashi_coast_2024_1.jpg"}, {"src": "assets/img/gallery/amaharashi-4.jpg", "caption": "Winter Waves & Sea Horizon", "credit": "そらみみ (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Amaharashi_Coast_20150122.JPG"}],
       mapsQuery: 'Amaharashi Coast Takaoka Toyama'
     },
     {
@@ -375,6 +379,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/zuiryuji-temple.jpg',
       photoCredit: '柑橘類 (talk) (CC BY-SA 3.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Zuiryuji_Temple_2010-08-29_02.jpg',
+      gallery: [{"src": "assets/img/gallery/zuiryuji-2.jpg", "caption": "Symmetrical Zen Main Gate & Lawn", "credit": "柑橘類（撮影・投稿） (CC BY-SA 3.0)", "url": "https://commons.wikimedia.org/wiki/File:Zuiryuji2.jpg"}, {"src": "assets/img/gallery/zuiryuji-3.jpg", "caption": "Covered Wooden Cloister Corridor", "credit": "柑橘類 (talk) (CC BY-SA 3.0)", "url": "https://commons.wikimedia.org/wiki/File:Zuiryuji_Temple_2010-08-29_03.jpg"}],
       mapsQuery: 'Zuiryuji Temple Takaoka Toyama'
     },
     {
@@ -477,6 +482,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/himi-banyagai.jpg',
       photoCredit: 'くろふね (CC BY 4.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:%E3%81%B2%E3%81%BF%E7%95%AA%E5%B1%8B%E8%A1%97%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E6%B0%B7%E8%A6%8B%EF%BC%8920260221-IMG_5506.jpg',
+      gallery: [{"src": "assets/img/gallery/himi-2.jpg", "caption": "Himi Banya-gai Market Alley (Winter)", "credit": "くろふね (CC BY 4.0)", "url": "https://commons.wikimedia.org/wiki/File:%E3%81%B2%E3%81%BF%E7%95%AA%E5%B1%8B%E8%A1%97%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E6%B0%B7%E8%A6%8B%EF%BC%8920260221-IMG_5518.jpg"}, {"src": "assets/img/gallery/himi-3.jpg", "caption": "Waterfront Fishing-Hut Buildings", "credit": "Asturio Cantabrio (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Michinoeki_Himi_ac.jpg"}],
       mapsQuery: 'Himi Banyagai Toyama'
     },
     {
@@ -554,6 +560,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/gokayama-snow.jpg',
       photoCredit: 'そらみみ (CC BY-SA 4.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Gokayama_Folklore_Museum_in_snow.JPG',
+      gallery: [{"src": "assets/img/gallery/gokayama-2.jpg", "caption": "Deep January Snow in Ainokura", "credit": "そらみみ (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Thick_snow_in_Ainokura,_Gokayama,_Nanto,_Toyama_20150121.JPG"}, {"src": "assets/img/gallery/gokayama-3.jpg", "caption": "Snow-Walled Village Path", "credit": "そらみみ (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Road_with_thick_snow_in_Ainokura,_Gokayama,_Nanto,_Toyama_20150121.JPG"}, {"src": "assets/img/gallery/gokayama-4.jpg", "caption": "Winter Valley Approach", "credit": "tsuda (CC BY-SA 2.0)", "url": "https://commons.wikimedia.org/wiki/File:Near_Ainokura_in_Jan_2006.jpg"}],
       mapsQuery: 'Ainokura Gassho-zukuri Village Gokayama Toyama'
     },
     {
@@ -579,6 +586,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/shogawa-cruise.jpg',
       photoCredit: 'Taka-k (CC BY 4.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Toyama_Shogawa-kyo_268_xl.jpg',
+      gallery: [{"src": "assets/img/gallery/shogawa-2.jpg", "caption": "Snowy Gorge Canyon Panorama", "credit": "inoue1024jpn (CC BY 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Toyama_Shogawa-kyo_369_xl.jpg"}, {"src": "assets/img/gallery/shogawa-3.jpg", "caption": "Shogawa Sightseeing Boat", "credit": "mu95a2 (CC BY 3.0)", "url": "https://commons.wikimedia.org/wiki/File:%E9%81%8A%E8%A6%A7%E8%88%B9%E3%80%8C%E3%82%84%E3%81%BE%E3%81%B6%E3%81%8D%E3%80%8D_-_panoramio.jpg"}, {"src": "assets/img/gallery/shogawa-4.jpg", "caption": "Emerald Shogawa River Valley", "credit": "Zairon (CC BY-SA 4.0)", "url": "https://commons.wikimedia.org/wiki/File:Gokayama_Sho_1.jpg"}],
       mapsQuery: 'Shogawa Gorge Cruise Komaki Dam Toyama'
     },
     {
@@ -631,6 +639,7 @@ window.TOYAMA_DATA = {
       image: 'assets/img/unazuki-shogawa.jpg',
       photoCredit: '掬茶 (CC BY-SA 4.0) via Wikimedia Commons',
       photoUrl: 'https://commons.wikimedia.org/wiki/File:Old_Yamabiko_Bridge_over_the_Kurobe_River.jpg',
+      gallery: [{"src": "assets/img/gallery/unazuki-2.jpg", "caption": "Unazuki Gorge & Red Bridge View", "credit": "foooomio (CC BY 2.0)", "url": "https://commons.wikimedia.org/wiki/File:Unazuki_(15081163085).jpg"}, {"src": "assets/img/gallery/unazuki-3.jpg", "caption": "Unazuki Hot Spring Town", "credit": "Fuseoyama (CC BY-SA 3.0)", "url": "https://commons.wikimedia.org/wiki/File:Unaduki_Onsens.jpg"}, {"src": "assets/img/gallery/unazuki-4.jpg", "caption": "Snowy Unazuki Mountain Slopes", "credit": "ネプチューン (Public domain)", "url": "https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg"}],
       mapsQuery: 'Unazuki Onsen Kurobe Toyama'
     },
     {

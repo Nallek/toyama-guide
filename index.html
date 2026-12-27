@@ -35,16 +35,19 @@
         <button class="nav-tab" data-view="route">
           <span class="nav-icon">⭐</span><span>Your Route</span>
         </button>
+        <button class="nav-tab" data-view="daymaps">
+          <span class="nav-icon">🗺</span><span>Day Maps</span>
+        </button>
         <button class="nav-tab" data-view="planner">
-          <span class="nav-icon">🗓</span><span>3-Day Plan</span>
+          <span class="nav-icon">🗓</span><span>Planner</span>
           <span class="pill-count accent" id="navPlanCount">0</span>
         </button>
         <button class="nav-tab" data-view="food">
-          <span class="nav-icon">🍣</span><span>Food & Sake</span>
+          <span class="nav-icon">🍣</span><span>Food</span>
           <span class="pill-count" id="navFoodCount">0</span>
         </button>
         <button class="nav-tab" data-view="survival">
-          <span class="nav-icon">❄</span><span>Winter & NY</span>
+          <span class="nav-icon">❄</span><span>Winter</span>
         </button>
       </nav>
 
@@ -84,9 +87,9 @@
       </p>
 
       <div class="hero-ctas">
-        <button class="btn btn-primary" data-jump="route">⭐ Open Your Custom 3-Day Route →</button>
+        <button class="btn btn-primary" data-jump="route">⭐ Your Dec 31 – Jan 2 Route →</button>
+        <button class="btn btn-glass" data-jump="daymaps">🗺 View Day-by-Day Maps</button>
         <button class="btn btn-glass" data-jump="explore">Explore &amp; Triage Spots</button>
-        <button class="btn btn-glass" data-jump="survival">⚠ New Year Hours &amp; Closures</button>
       </div>
 
       <div class="hero-stats">
@@ -289,6 +292,11 @@
       <div id="customRouteContainer"></div>
     </section>
 
+    <!-- ==================== VIEW 1C: DAY-BY-DAY ROUTE MAPS ==================== -->
+    <section class="view-section" id="view-daymaps">
+      <div id="dayMapsContainer"></div>
+    </section>
+
     <!-- ==================== VIEW 2: 2-NIGHT / 3-DAY PLANNER ==================== -->
     <section class="view-section" id="view-planner">
       <div class="section-intro">
@@ -427,6 +435,20 @@
         <button class="btn btn-outline" id="btnRestoreAllDismissed">Restore All Dismissed</button>
       </div>
     </div>
+  </div>
+
+  <!-- ======================== PHOTO LIGHTBOX MODAL ======================== -->
+  <div class="lightbox-backdrop" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Full photo viewer">
+    <button class="modal-close" id="btnCloseLightbox" aria-label="Close photo">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-caption-bar">
+        <strong id="lbCaption"></strong>
+        <span id="lbCredit"></span>
+      </div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
   </div>
 
   <!-- ======================== FLOATING UNDO TOAST ======================== -->
