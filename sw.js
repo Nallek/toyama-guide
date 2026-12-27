@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toyama-guide-v6';
+const CACHE_NAME = 'toyama-guide-v7';
 const ASSETS = [
   './',
   './index.html',

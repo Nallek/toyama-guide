@@ -70,14 +70,24 @@
     button { font: inherit; color: inherit; cursor: pointer; }
     a { color: var(--teal); }
 
-    /* Centered mobile shell on desktop, full edge-to-edge on phone */
+    /* Full edge-to-edge on phones (even if Chrome "Desktop site" is enabled!); centered column on mouse desktops */
     .phone-shell {
-      max-width: 520px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg);
-      padding-bottom: calc(78px + var(--safe-bottom));
+      padding-bottom: calc(5.2rem + var(--safe-bottom));
       position: relative;
+    }
+    @media (pointer: fine) and (min-width: 640px) {
+      .phone-shell { max-width: 540px; }
+      .bottom-nav { max-width: 540px; }
+    }
+    html.is-touch-full .phone-shell,
+    html.is-touch-full .bottom-nav {
+      max-width: 100% !important;
+      width: 100% !important;
     }
 
     /* Sticky Compact Header */
@@ -104,9 +114,9 @@
       min-width: 0;
     }
     .hdr-brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
       flex-shrink: 0;
     }
     .hdr-title {
@@ -163,7 +173,7 @@
     /* Compact Hero Photo Strip */
     .mini-hero {
       position: relative;
-      height: 142px;
+      height: 9.5rem;
       overflow: hidden;
       background: #0d1826;
     }
@@ -279,8 +289,8 @@
       gap: 0.65rem;
     }
     .stop-num {
-      width: 28px;
-      height: 28px;
+      width: 1.85rem;
+      height: 1.85rem;
       border-radius: 50%;
       background: var(--indigo);
       color: #fff;
@@ -513,7 +523,7 @@
       font-size: 0.83rem;
       cursor: pointer;
     }
-    .check-row input { width: 18px; height: 18px; margin-top: 0.1rem; accent-color: var(--teal); flex-shrink: 0; }
+    .check-row input { width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; accent-color: var(--teal); flex-shrink: 0; }
     .check-row.checked { opacity: 0.58; text-decoration: line-through; }
 
     .taxi-phrase-card {
@@ -536,7 +546,7 @@
       transform: translateX(-50%);
       bottom: 0;
       width: 100%;
-      max-width: 520px;
+      max-width: 100%;
       z-index: 95;
       background: var(--card);
       border-top: 1px solid var(--border);
@@ -617,7 +627,7 @@
 
     .toast {
       position: fixed;
-      bottom: calc(82px + var(--safe-bottom));
+      bottom: calc(5.2rem + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 180;
@@ -1145,6 +1155,23 @@
       document.getElementById('lbSheet').addEventListener('click', (e) => { if (e.target.id === 'lbSheet') e.target.hidden = true; });
       document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; renderLb(); });
       document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbPhotos.length; renderLb(); });
+
+      // If Android Chrome "Desktop site" is enabled on a touch phone
+      // (forcing a ~980px viewport even on a phone screen), force 100% full-bleed
+      // width and scale root rem proportionally so everything reads at crisp native phone size!
+      function syncTouchScale() {
+        const isTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches;
+        if (isTouch && window.innerWidth >= 700) {
+          document.documentElement.classList.add('is-touch-full');
+          const scaled = Math.min(42, Math.max(24, Math.round(window.innerWidth / 25.5)));
+          document.documentElement.style.fontSize = scaled + 'px';
+        } else {
+          document.documentElement.classList.remove('is-touch-full');
+          document.documentElement.style.fontSize = '';
+        }
+      }
+      syncTouchScale();
+      window.addEventListener('resize', syncTouchScale);
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
