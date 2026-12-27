@@ -32,6 +32,9 @@
           <span class="nav-icon">🧭</span><span>Explore</span>
           <span class="pill-count" id="navExploreCount">0</span>
         </button>
+        <button class="nav-tab" data-view="route">
+          <span class="nav-icon">⭐</span><span>Your Route</span>
+        </button>
         <button class="nav-tab" data-view="planner">
           <span class="nav-icon">🗓</span><span>3-Day Plan</span>
           <span class="pill-count accent" id="navPlanCount">0</span>
@@ -81,8 +84,8 @@
       </p>
 
       <div class="hero-ctas">
-        <button class="btn btn-primary" data-jump="explore">Start Triage &amp; Explore →</button>
-        <button class="btn btn-glass" data-jump="planner">Open 3-Day Itinerary Builder</button>
+        <button class="btn btn-primary" data-jump="route">⭐ Open Your Custom 3-Day Route →</button>
+        <button class="btn btn-glass" data-jump="explore">Explore &amp; Triage Spots</button>
         <button class="btn btn-glass" data-jump="survival">⚠ New Year Hours &amp; Closures</button>
       </div>
 
@@ -281,6 +284,11 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 1B: CUSTOM SHORTLIST 3-DAY ROUTE ==================== -->
+    <section class="view-section" id="view-route">
+      <div id="customRouteContainer"></div>
+    </section>
+
     <!-- ==================== VIEW 2: 2-NIGHT / 3-DAY PLANNER ==================== -->
     <section class="view-section" id="view-planner">
       <div class="section-intro">
@@ -428,6 +436,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/custom-route.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

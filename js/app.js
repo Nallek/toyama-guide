@@ -711,11 +711,131 @@
     return lines.join('\n');
   }
 
+  /* ======================== CUSTOM 3-DAY SHORTLIST ROUTE ======================== */
+  function renderCustomRoute() {
+    const container = document.getElementById('customRouteContainer');
+    const R = window.CUSTOM_ROUTE;
+    if (!container || !R) return;
+
+    const optionsHtml = R.driverVerdict.options.map((o, idx) => `
+      <div class="route-opt-card ${idx === 0 ? 'recommended' : (idx === 2 ? 'caution' : '')}">
+        <span class="route-opt-badge">${escapeHtml(o.badge)}</span>
+        <h4>${escapeHtml(o.mode)}</h4>
+        <div class="route-cost-row">
+          <span class="route-cost-pill">1 person: ${escapeHtml(o.costPerPerson)}</span>
+          <span class="route-cost-pill">2 people: ${escapeHtml(o.costTwoPeople)}</span>
+        </div>
+        <div class="muted" style="font-size:0.78rem;"><strong>Winter driving stress:</strong> ${escapeHtml(o.stress)}</div>
+        <p style="margin:0;font-size:0.83rem;color:var(--ink-soft);">${escapeHtml(o.notes)}</p>
+      </div>
+    `).join('');
+
+    const daysHtml = R.days.map((d) => `
+      <article class="route-day-block">
+        <div class="route-day-head" style="background:linear-gradient(135deg, #132235, ${d.corridorColor});">
+          <div>
+            <span class="day-kicker">${escapeHtml(d.corridor)}</span>
+            <h3>${escapeHtml(d.title)}</h3>
+            <p class="day-subtitle">${escapeHtml(d.paceNote)}</p>
+          </div>
+          <div class="route-day-costs">
+            <span class="route-day-cost-tag">🚆 Transit: ${escapeHtml(d.estTransitCost)}</span>
+            <span class="route-day-cost-tag">🎟 Entry/Food: ${escapeHtml(d.estActivityCost)}</span>
+          </div>
+        </div>
+
+        <div class="route-timeline">
+          ${d.stops.map((s) => `
+            <div class="route-step ${s.isCore ? 'is-core' : ''}">
+              <div class="route-step-media" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>
+                <img src="${s.img}" alt="${escapeHtml(s.name)}" loading="lazy">
+                <span class="route-step-time">${escapeHtml(s.time)}</span>
+              </div>
+              <div class="route-step-body">
+                <div class="route-step-top">
+                  <h4 class="route-step-title" ${s.placeId ? `data-open-detail="${s.placeId}" style="cursor:pointer;"` : ''}>${escapeHtml(s.name)}</h4>
+                  <span class="route-core-badge">${escapeHtml(s.badge)}</span>
+                </div>
+                <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(s.detail)}</p>
+                <div class="route-meta-boxes">
+                  <div class="route-mini-box"><strong>🚆 How to get there:</strong> ${escapeHtml(s.transit)}</div>
+                  <div class="route-mini-box"><strong>💴 Est. Cost:</strong> ${escapeHtml(s.cost)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="section-intro">
+        <div>
+          <span class="section-kicker">TAILORED FROM YOUR 5-SPOT SHORTLIST</span>
+          <h2 class="section-title">${escapeHtml(R.title)}</h2>
+          <p class="section-sub">${escapeHtml(R.subtitle)}</p>
+        </div>
+        <div class="planner-export-btns">
+          <button class="btn btn-primary" id="btnApplyCustomRoute">✨ Load Into Editable 3-Day Plan</button>
+          <button class="btn btn-outline" id="btnCopyCustomRoute">📋 Copy Route &amp; Costs</button>
+        </div>
+      </div>
+
+      <div class="route-verdict-box">
+        <span class="section-kicker">RENTAL CAR VS PUBLIC TRANSIT · HONEST WINTER VERDICT</span>
+        <h3>${escapeHtml(R.driverVerdict.headline)}</h3>
+        <p style="margin:0;color:var(--ink-soft);max-width:860px;">${escapeHtml(R.driverVerdict.summary)}</p>
+        <div class="route-options-grid">${optionsHtml}</div>
+      </div>
+
+      <div class="corridor-diagram">
+        <span class="section-kicker">ZERO-BACKTRACKING HUB STRATEGY · BASE AT TOYAMA STATION</span>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">Keep <strong>one hotel near Toyama Station</strong> both nights so you never haul suitcases through snow. Each day radiates along a single compass corridor — and <strong>swap Day 2 &amp; Day 3</strong> to put Amaharashi Coast on your clearest blue-sky morning!</p>
+        <div class="corridor-grid">
+          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#7a4988);">
+            <span>DAY 1 · EAST + CITY HUB</span>
+            <strong>Unazuki Onsen → Kansui Park</strong>
+            <small>100% easy train (~50m) + 9m walk · Night lights</small>
+          </div>
+          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#3c6e47);">
+            <span>DAY 2 · SOUTHWEST SNOW VALLEY</span>
+            <strong>Shogawa Cruise → 20m Taxi → Gokayama</strong>
+            <small>Both sit in the same valley · Direct bus home</small>
+          </div>
+          <div class="corridor-pill" style="background:linear-gradient(135deg,#132235,#1d4f7a);">
+            <span>DAY 3 · NORTHWEST COAST</span>
+            <strong>Amaharashi Coast → Himi / Zuiryuji</strong>
+            <small>100% scenic train (¥630) · Masuzushi send-off</small>
+          </div>
+        </div>
+      </div>
+
+      ${daysHtml}
+    `;
+  }
+
+  function buildCustomRouteMarkdown() {
+    const R = window.CUSTOM_ROUTE;
+    const lines = ['# Toyama 3-Day Shortlist Itinerary (No Winter Driving Needed)', '', `> ${R.driverVerdict.headline}`, ''];
+    R.days.forEach((d) => {
+      lines.push(`## ${d.title}`);
+      lines.push(`*Transit: ${d.estTransitCost} | Entry/Food: ${d.estActivityCost}*`);
+      d.stops.forEach((s) => {
+        lines.push(`- **${s.time} — ${s.name}** (${s.badge})`);
+        lines.push(`  - Transit: ${s.transit}`);
+        lines.push(`  - Cost: ${s.cost}`);
+      });
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
   function renderAll() {
     applyTheme();
     document.getElementById('advisoryRibbon').hidden = !!state.ribbonDismissed;
     renderCounters();
     renderExplore();
+    renderCustomRoute();
     renderPlanner();
     renderFood();
     renderSurvival();
@@ -1076,6 +1196,46 @@
         } catch {
           showToast(text);
         }
+        return;
+      }
+
+      if (e.target.closest('#btnApplyCustomRoute')) {
+        state.days = [
+          {
+            title: 'Day 1 · Arrival, Unazuki Onsen & Kansui Park Lights',
+            subtitle: 'East Corridor by easy train + evening illuminated canal walk',
+            placeIds: ['toyama-marche', 'unazuki-onsen', 'kansui-park'],
+            notes: state.days[0]?.notes || 'Base near Toyama Station. If arriving after 14:00, move Unazuki to Day 3 morning.'
+          },
+          {
+            title: 'Day 2 · Shogawa Snow Cruise & Gokayama Ainokura',
+            subtitle: 'Southwest Snow Valley · Bus → Cruise → 20m Taxi → Ainokura → World Heritage Bus',
+            placeIds: ['shogawa-cruise', 'gokayama-ainokura'],
+            notes: state.days[1]?.notes || 'Ask Shogawa cruise ticket desk to call taxi to Ainokura (~¥6-8k/car). Swap Day 2 & 3 if Day 2 is crystal-clear blue sky!'
+          },
+          {
+            title: 'Day 3 · Amaharashi Coast Alps View + Optional Himi/Zuiryuji',
+            subtitle: 'Northwest Coastal Train (¥630) + Masuzushi bento before departure',
+            placeIds: ['amaharashi-coast', 'himi-banyagai', 'zuiryuji-temple'],
+            notes: state.days[2]?.notes || 'Photograph return Himi Line timetable at Amaharashi Sta. Himi Banya-gai closed Jan 1 (do Zuiryuji instead!).'
+          }
+        ];
+        const needed = new Set(state.days.flatMap((d) => d.placeIds));
+        state.dismissedPlaces = state.dismissedPlaces.filter((id) => !needed.has(id));
+        saveState();
+        renderAll();
+        switchView('planner', true);
+        showToast('Loaded your custom 5-spot shortlist route into the 3-Day Planner!');
+        return;
+      }
+
+      if (e.target.closest('#btnCopyCustomRoute')) {
+        try {
+          await navigator.clipboard.writeText(buildCustomRouteMarkdown());
+          showToast('Copied your full 3-Day Route & Costs to clipboard!');
+        } catch {
+          showToast('Copy failed — try again in HTTPS browser');
+        }
       }
     });
 
@@ -1148,4 +1308,7 @@
 
   bindEvents();
   renderAll();
+  if (location.hash === '#route') {
+    switchView('route', false);
+  }
 })();

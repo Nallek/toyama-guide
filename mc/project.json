@@ -1,8 +1,8 @@
 {
   "name": "Toyama Guide",
   "kind": "site",
-  "version": "1.2.0",
-  "phase": "Live 2N/3D Toyama guide (30 real Wikimedia photos)",
+  "version": "1.3.0",
+  "phase": "Custom 5-spot shortlist 3-day route + network-first PWA",
   "icon": "assets/icons/icon-256.png",
   "launch": [
     {

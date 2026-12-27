@@ -1563,6 +1563,233 @@ a { color: var(--teal); }
   gap: 1rem;
 }
 
+/* ======================== CUSTOM 3-DAY ROUTE VIEW ======================== */
+.route-verdict-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--pine);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.45rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.route-verdict-box h3 {
+  margin: 0.25rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+.route-options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+.route-opt-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.route-opt-card.recommended {
+  border: 2px solid var(--pine);
+  background: rgba(47, 107, 72, 0.06);
+}
+.route-opt-card.caution {
+  border-color: rgba(200, 66, 43, 0.35);
+}
+.route-opt-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-soft);
+}
+.route-opt-card.recommended .route-opt-badge {
+  background: var(--pine);
+  color: #fff;
+}
+.route-opt-card.caution .route-opt-badge {
+  background: rgba(200, 66, 43, 0.14);
+  color: var(--vermilion);
+}
+.route-opt-card h4 { margin: 0.1rem 0 0; font-size: 0.98rem; }
+.route-cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.route-cost-pill {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: 0.22rem 0.5rem;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.corridor-diagram {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+.corridor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+.corridor-pill {
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.corridor-pill span { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.88; letter-spacing: 0.06em; }
+.corridor-pill strong { font-size: 0.98rem; }
+.corridor-pill small { font-size: 0.79rem; opacity: 0.9; }
+
+.route-day-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-sm);
+}
+.route-day-head {
+  padding: 1.15rem 1.4rem;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.route-day-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 0.2rem 0 0.25rem;
+  line-height: 1.12;
+}
+.route-day-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.route-day-cost-tag {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.route-timeline {
+  padding: 1.15rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+.route-step {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0.85rem;
+  align-items: start;
+}
+.route-step.is-core {
+  border: 1.5px solid rgba(212, 160, 48, 0.72);
+  background: linear-gradient(135deg, rgba(212, 160, 48, 0.06), var(--bg));
+}
+.route-step-media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10.5;
+  background: #132235;
+}
+.route-step-media img { width: 100%; height: 100%; object-fit: cover; }
+.route-step-time {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.4rem;
+  background: rgba(13, 24, 38, 0.86);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.16rem 0.45rem;
+  border-radius: 6px;
+}
+.route-step-body { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.route-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.route-step-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.route-core-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.route-step.is-core .route-core-badge {
+  background: #f4d3a1;
+  color: #132235;
+}
+.route-meta-boxes {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 0.55rem;
+}
+.route-mini-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.81rem;
+  color: var(--ink-soft);
+}
+.route-mini-box strong { color: var(--ink); }
+
+@media (max-width: 960px) {
+  .route-options-grid, .corridor-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .route-step { grid-template-columns: 1fr; }
+  .route-meta-boxes { grid-template-columns: 1fr; }
+}
+
 /* ======================== RESPONSIVE ======================== */
 @media (max-width: 1040px) {
   .days-board { grid-template-columns: 1fr; }
@@ -1581,15 +1808,15 @@ a { color: var(--teal); }
     width: 100%;
     max-width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.2rem;
-    padding: 0.22rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.2rem;
   }
   .nav-tab {
     justify-content: center;
-    padding: 0.42rem 0.2rem;
-    font-size: 0.72rem;
-    gap: 0.22rem;
+    padding: 0.42rem 0.12rem;
+    font-size: 0.68rem;
+    gap: 0.18rem;
     white-space: nowrap;
   }
   .nav-tab .pill-count { padding: 0.06rem 0.32rem; font-size: 0.65rem; }
