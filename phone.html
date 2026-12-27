@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Toyama Pocket Guide · Dec 31 – Jan 2</title>
+  <meta name="description" content="Phone-optimized 3-day Toyama winter itinerary (Dec 31 – Jan 2) with weather switchboard, day maps, taxi cards, costs & real photos.">
+  <meta name="theme-color" content="#132235">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icons/icon-256.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2ea;
+      --card: #ffffff;
+      --subtle: #ebe6da;
+      --ink: #132235;
+      --ink-soft: #43556a;
+      --muted: #6f7f91;
+      --border: rgba(19, 34, 53, 0.11);
+      --indigo: #163a5f;
+      --teal: #1f6f78;
+      --vermilion: #c8422b;
+      --gold: #b8893c;
+      --pine: #2f6b48;
+      --plum: #7a4988;
+      --map-sea-deep: #153552;
+      --map-sea-shallow: #1f5073;
+      --map-land: #efeadd;
+      --map-coast: #c6bca6;
+      --map-river: #5fa0ba;
+      --shadow: 0 4px 16px rgba(15, 29, 46, 0.08);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1522;
+      --card: #132234;
+      --subtle: #1b2f47;
+      --ink: #f3f1eb;
+      --ink-soft: #c0cedc;
+      --muted: #8498ae;
+      --border: rgba(255, 255, 255, 0.11);
+      --teal: #3ea7b2;
+      --vermilion: #ea644c;
+      --pine: #4eab76;
+      --map-sea-deep: #081524;
+      --map-sea-shallow: #102a43;
+      --map-land: #1a2b3d;
+      --map-coast: #35506b;
+      --map-river: #3b89a8;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.48;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: var(--teal); }
+
+    /* Centered mobile shell on desktop, full edge-to-edge on phone */
+    .phone-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(78px + var(--safe-bottom));
+      position: relative;
+    }
+
+    /* Sticky Compact Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(19, 34, 53, 0.96);
+      color: #fff;
+      backdrop-filter: blur(14px);
+      padding: 0.7rem 0.9rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .hdr-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .hdr-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .hdr-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+    .hdr-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      opacity: 0.78;
+      letter-spacing: 0.04em;
+    }
+    .hdr-btns { display: flex; align-items: center; gap: 0.4rem; }
+    .hdr-icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.32rem 0.62rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Weather Switchboard Pill right inside sticky header */
+    .weather-pill-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.22rem;
+      border-radius: 12px;
+    }
+    .weather-pill {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      padding: 0.4rem 0.45rem;
+      border-radius: 9px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .weather-pill.active {
+      background: #ffffff;
+      color: #132235;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Compact Hero Photo Strip */
+    .mini-hero {
+      position: relative;
+      height: 142px;
+      overflow: hidden;
+      background: #0d1826;
+    }
+    .mini-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .mini-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 24, 38, 0.15) 0%, rgba(13, 24, 38, 0.86) 100%);
+    }
+    .mini-hero-text {
+      position: absolute;
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0.75rem;
+      z-index: 2;
+      color: #fff;
+    }
+    .mini-hero-text strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.18rem;
+    }
+    .mini-hero-text span {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      opacity: 0.88;
+    }
+
+    /* Panels */
+    .panel { display: none; padding: 0.85rem 0.85rem 1rem; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Day Selector Segmented Bar */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .day-tab {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 13px;
+      padding: 0.55rem 0.35rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      transition: all 0.16s ease;
+    }
+    .day-tab span { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; color: var(--muted); }
+    .day-tab strong { font-size: 0.86rem; color: var(--ink); }
+    .day-tab.active {
+      border-color: var(--vermilion);
+      background: var(--vermilion);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(200, 66, 43, 0.28);
+    }
+    .day-tab.active span, .day-tab.active strong { color: #fff; }
+
+    /* Day Banner Card */
+    .day-banner {
+      border-radius: 16px;
+      padding: 0.95rem 1rem;
+      color: #fff;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .day-banner-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.86;
+    }
+    .day-banner h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.48rem;
+      line-height: 1.12;
+      margin: 0.22rem 0 0.35rem;
+    }
+    .day-banner p { margin: 0 0 0.55rem; font-size: 0.8rem; opacity: 0.92; }
+    .day-cost-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .day-cost-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Timeline Stop Cards (Thumb-Friendly!) */
+    .stop-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .stop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease;
+    }
+    .stop-card.is-core { border: 1.5px solid rgba(212, 160, 48, 0.78); }
+    .stop-card.is-done { opacity: 0.66; }
+
+    .stop-head {
+      padding: 0.85rem 0.9rem 0.55rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .stop-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .stop-card.is-core .stop-num { background: var(--vermilion); }
+    .stop-head-info { flex: 1; min-width: 0; }
+    .stop-time-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.22rem;
+    }
+    .time-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--subtle);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+    }
+    .dwell-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: rgba(31, 111, 120, 0.12);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+    }
+    .star-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: #f4d3a1;
+      color: #132235;
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+    }
+    .stop-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.24;
+    }
+
+    /* Swipeable Photo Carousel inside each Stop */
+    .photo-rail {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0.15rem 0.9rem 0.6rem;
+      scrollbar-width: none;
+    }
+    .photo-rail::-webkit-scrollbar { display: none; }
+    .photo-slide {
+      flex: 0 0 76%;
+      scroll-snap-align: start;
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #132235;
+      border: none;
+      padding: 0;
+    }
+    .photo-slide.solo { flex: 0 0 100%; }
+    .photo-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-slide span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.65rem 0.55rem 0.3rem;
+      background: linear-gradient(transparent, rgba(10, 18, 28, 0.85));
+      color: #fff;
+      font-size: 0.72rem;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .stop-body {
+      padding: 0 0.9rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .stop-detail { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+    .info-box strong { color: var(--ink); }
+    .info-box.taxi-box {
+      border-left: 3.5px solid var(--vermilion);
+      background: rgba(200, 66, 43, 0.06);
+    }
+
+    .stop-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+    .pill-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.52rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pill-btn.primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .pill-btn.taxi-btn {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fff;
+    }
+    .pill-btn.done-active {
+      background: rgba(47, 107, 72, 0.16);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    /* Map View */
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .map-canvas {
+      background: var(--map-land);
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+    }
+    .map-canvas svg { width: 100%; height: 100%; display: block; }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.69rem;
+      color: var(--ink-soft);
+    }
+    .leg-list {
+      padding: 0.75rem 0.85rem 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .leg-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .leg-item.mode-taxi { border-left-color: var(--vermilion); background: rgba(200, 66, 43, 0.06); }
+    .leg-item.mode-bus { border-left-color: var(--pine); }
+    .leg-item.mode-shinkansen { border-left-color: var(--gold); }
+    .leg-item.mode-train { border-left-color: #1d4f7a; }
+    .leg-item.mode-walk { border-left-color: #64748b; }
+    .leg-top { display: flex; justify-content: space-between; font-weight: 700; gap: 0.4rem; }
+
+    /* Food, Holiday & Prep Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .section-card h3 {
+      margin: 0 0 0.65rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+    }
+    .alert-row {
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border-left: 3.5px solid var(--vermilion);
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+    }
+    .alert-row.good { border-left-color: var(--pine); }
+    .alert-row.warn { border-left-color: var(--gold); }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .check-row input { width: 18px; height: 18px; margin-top: 0.1rem; accent-color: var(--teal); flex-shrink: 0; }
+    .check-row.checked { opacity: 0.58; text-decoration: line-through; }
+
+    .taxi-phrase-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .taxi-phrase-card .jp { font-size: 1.06rem; font-weight: 700; display: block; margin-bottom: 0.15rem; }
+    .taxi-phrase-card .ro { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--teal); display: block; }
+    .taxi-phrase-card .en { font-size: 0.8rem; color: var(--ink-soft); }
+
+    /* Fixed Bottom Thumb Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 95;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 0.4rem 0.4rem calc(0.45rem + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+      box-shadow: 0 -6px 24px rgba(10, 20, 34, 0.12);
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.35rem 0.2rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+    .bnav-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .bnav-btn.active {
+      background: rgba(31, 111, 120, 0.12);
+      color: var(--teal);
+    }
+
+    /* Fullscreen Show-Driver & Lightbox Sheets */
+    .sheet-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 12, 22, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .sheet-bg[hidden] { display: none; }
+    .driver-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      color: #132235;
+      border-radius: 22px;
+      padding: 1.5rem 1.35rem;
+      text-align: center;
+    }
+    .driver-sheet .big-jp {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0.85rem 0;
+    }
+    .lb-box {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      color: #fff;
+      text-align: center;
+    }
+    .lb-box img { max-height: 70vh; border-radius: 14px; object-fit: contain; }
+    .lb-controls { display: flex; gap: 0.65rem; }
+    .lb-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(82px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 180;
+      background: #102033;
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      white-space: nowrap;
+    }
+    .toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- Sticky Mobile App Header -->
+    <header class="app-header">
+      <div class="hdr-top">
+        <div class="hdr-brand">
+          <img src="assets/icons/icon-256.png" alt="Toyama icon">
+          <div>
+            <div class="hdr-title">TOYAMA 富山</div>
+            <div class="hdr-sub">Dec 31 (14:00) – Jan 2 · Train + Bus + 1 Taxi</div>
+          </div>
+        </div>
+        <div class="hdr-btns">
+          <a href="./index.html" class="hdr-icon-btn" title="Open full desktop guide">Full Guide</a>
+          <button class="hdr-icon-btn" id="btnTheme" aria-label="Toggle dark mode">☾</button>
+        </div>
+      </div>
+
+      <!-- One-thumb Weather Flip Switch -->
+      <div class="weather-pill-row" role="tablist" aria-label="Weather scenario">
+        <button class="weather-pill active" data-sc="clearJan1">☀ Clear Jan 1 PM</button>
+        <button class="weather-pill" data-sc="clearJan2">❄ Clear Jan 2 PM</button>
+      </div>
+    </header>
+
+    <!-- Compact Real Toyama Hero Strip -->
+    <div class="mini-hero">
+      <img src="assets/img/hero-tateyama-bay.jpg" alt="Tateyama Mountains across Toyama Bay from Amaharashi Coast">
+      <div class="mini-hero-text">
+        <strong id="heroScenarioTitle">Scenario A · Clear Afternoon on Jan 1</strong>
+        <span>Est. 3-day transit: ¥9.6k–¥11.9k/person · Zero winter driving</span>
+      </div>
+    </div>
+
+    <!-- PANEL 1: DAY-BY-DAY SCHEDULE -->
+    <main class="panel active" id="panel-schedule">
+      <div class="day-tabs" id="schedDayTabs"></div>
+      <div id="schedContent"></div>
+    </main>
+
+    <!-- PANEL 2: INTERACTIVE DAY MAPS -->
+    <section class="panel" id="panel-maps">
+      <div class="day-tabs" id="mapDayTabs"></div>
+      <div id="mapContent"></div>
+    </section>
+
+    <!-- PANEL 3: FOOD, NEW YEAR HOURS & TAXI CARDS -->
+    <section class="panel" id="panel-food">
+      <div class="section-card">
+        <h3>⚠ Critical Dec 31 – Jan 2 Closures</h3>
+        <div class="alert-row"><strong>Dec 31 · Toyama Marche closes early at 18:00!</strong> Grab station food/Masuzushi before 6 PM.</div>
+        <div class="alert-row"><strong>Jan 1 · Yumedokoro Unazuki public bath is CLOSED</strong> (reopens 09:00 Jan 2 — why Unazuki is placed on Day 3!).</div>
+        <div class="alert-row warn"><strong>Jan 1 · Kaetsuno Buses run Holiday Timetable</strong> (fewer buses — check morning Komaki time at Shin-Takaoka on Dec 31!).</div>
+        <div class="alert-row good"><strong>OPEN Jan 1:</strong> Shogawa Cruise (10:20 &amp; 14:20 short boat), Gokayama Ainokura, Amaharashi Coast, Kansui Park, Zuiryuji Temple, Hie Shrine.</div>
+      </div>
+
+      <div class="section-card">
+        <h3>🚕 Big Japanese Cards (Tap to Show Driver)</h3>
+        <button class="taxi-phrase-card" data-driver="世界遺産 五箇山 相倉合掌造り集落までお願いします。|Please take us to Gokayama Ainokura UNESCO Village (from Shogawa Komaki dock).|Approx. 22 min · ¥6,000–¥8,000 per car">
+          <span class="jp">世界遺産 五箇山 相倉合掌造り集落までお願いします</span>
+          <span class="ro">Gokayama Ainokura Gassho-zukuri made onegaishimasu</span>
+          <span class="en">Show to Komaki Cruise desk / taxi driver → Tap for full screen!</span>
+        </button>
+        <button class="taxi-phrase-card" data-driver="10時50分に相倉合掌造り集落行きのタクシーを呼んでいただけますか？|Could you please call a taxi for 10:50 to Gokayama Ainokura?|Show this at the Shogawa Cruise ticket desk BEFORE boarding the 10:20 boat!">
+          <span class="jp">10時50分に相倉行きのタクシーを呼んでいただけますか？</span>
+          <span class="ro">Ju-ji gojuppun ni Ainokura-yuki no takushi o yonde itadakemasu ka?</span>
+          <span class="en">Ask Shogawa boat desk to book your 10:50 taxi → Tap for full screen!</span>
+        </button>
+        <button class="taxi-phrase-card" data-driver="日帰り入浴はできますか？（雪見露天風呂）|Can we do a day-use hot spring bath? (Snow-view outdoor bath)|Show at Unazuki Onsen Station Tourist Info on Jan 2 morning">
+          <span class="jp">日帰り入浴はできますか？（雪見露天風呂）</span>
+          <span class="ro">Higaeri nyuyoku wa dekimasu ka? (Yukimi rotenburo)</span>
+          <span class="en">Ask Unazuki Tourist Info for best snow-view day bath → Tap!</span>
+        </button>
+      </div>
+
+      <div class="section-card">
+        <h3>🍣 Toyama Winter Must-Eat Checklist</h3>
+        <div id="phoneFoodList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: WINTER PREP & COST SUMMARY -->
+    <section class="panel" id="panel-prep">
+      <div class="section-card">
+        <h3>💴 3-Day Cost Breakdown (No Rental Car)</h3>
+        <div class="alert-row good">
+          <strong>Recommended: Train + Bus + 1 Taxi</strong><br>
+          1 person: <strong>¥9,600 – ¥11,900</strong> · 2 people total: <strong>¥16,200 – ¥19,800</strong><br>
+          <span style="opacity:0.82;">(Includes splitting the single 22-min ¥6–8k mountain taxi 2 ways)</span>
+        </div>
+        <div class="alert-row warn">
+          <strong>Cash vs IC Card Rule:</strong><br>
+          ✅ Suica/ICOCA OK: Toyama trams, Ainokaze Line (Toyama–Takaoka)<br>
+          💴 Bring <strong>¥15,000–¥20,000 cash</strong>: Kaetsuno buses (Komaki &amp; World Heritage), Chiho Railway to Unazuki, shrines &amp; rural taxi!
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>🎒 Winter Packing Checklist</h3>
+        <div id="phonePackList"></div>
+      </div>
+    </section>
+
+    <!-- Fixed Bottom Thumb Navigation -->
+    <nav class="bottom-nav" aria-label="Phone navigation">
+      <button class="bnav-btn active" data-tab="schedule"><span class="ico">📅</span><span>Schedule</span></button>
+      <button class="bnav-btn" data-tab="maps"><span class="ico">🗺</span><span>Day Maps</span></button>
+      <button class="bnav-btn" data-tab="food"><span class="ico">🚕</span><span>Taxi &amp; NY</span></button>
+      <button class="bnav-btn" data-tab="prep"><span class="ico">🎒</span><span>Costs &amp; Prep</span></button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Show-To-Driver Card -->
+  <div class="sheet-bg" id="driverSheet" hidden>
+    <div class="driver-sheet">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#6f7f91;text-transform:uppercase;letter-spacing:0.08em;">Show to Staff / Taxi Driver</div>
+      <div class="big-jp" id="driverJp"></div>
+      <div id="driverEn" style="font-size:0.9rem;color:#43556a;margin-bottom:0.45rem;"></div>
+      <div id="driverNote" style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:#c8422b;margin-bottom:1.1rem;"></div>
+      <button class="pill-btn primary" id="btnCloseDriver" style="width:100%;padding:0.75rem;">Close</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Real Photo Viewer -->
+  <div class="sheet-bg" id="lbSheet" hidden>
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="">
+      <strong id="lbCap" style="font-size:0.94rem;"></strong>
+      <span id="lbCred" style="font-size:0.74rem;opacity:0.75;"></span>
+      <div class="lb-controls">
+        <button class="lb-btn" id="lbPrev">← Prev</button>
+        <button class="lb-btn" id="lbClose">Close ✕</button>
+        <button class="lb-btn" id="lbNext">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/custom-route.js"></script>
+  <script>
+    (() => {
+      const DATA = window.TOYAMA_DATA;
+      const ROUTE = window.CUSTOM_ROUTE;
+      const placeMap = Object.fromEntries(DATA.places.map((p) => [p.id, p]));
+      const STORE = 'toyama_phone_v1';
+
+      let st = (() => {
+        try {
+          return { theme: 'light', scenario: 'clearJan1', day: 1, doneStops: [], eatenFoods: [], checkedPack: [], ...JSON.parse(localStorage.getItem(STORE) || '{}') };
+        } catch {
+          return { theme: 'light', scenario: 'clearJan1', day: 1, doneStops: [], eatenFoods: [], checkedPack: [] };
+        }
+      })();
+      let activeTab = 'schedule';
+      let lbPhotos = [], lbIdx = 0;
+
+      const save = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch {} };
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+      let toastT;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastT);
+        toastT = setTimeout(() => { el.hidden = true; }, 2600);
+      }
+
+      function getPhotos(stop) {
+        const list = [];
+        if (stop.placeId && placeMap[stop.placeId]) {
+          const p = placeMap[stop.placeId];
+          list.push({ src: p.image, caption: p.name, credit: p.photoCredit || 'Wikimedia Commons' });
+          (p.gallery || []).forEach((g) => list.push(g));
+        } else if (stop.img) {
+          list.push({ src: stop.img, caption: stop.name, credit: 'Wikimedia Commons' });
+        }
+        return list;
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', st.theme);
+        document.getElementById('btnTheme').textContent = st.theme === 'dark' ? '☀' : '☾';
+      }
+
+      function renderDayTabs(containerId) {
+        const sc = ROUTE.scenarios[st.scenario];
+        document.getElementById(containerId).innerHTML = sc.days.map((d) => `
+          <button class="day-tab ${d.dayNum === st.day ? 'active' : ''}" data-day="${d.dayNum}">
+            <span>Day ${d.dayNum}</span>
+            <strong>${esc(d.dateLabel.split('(')[0].trim())}</strong>
+          </button>
+        `).join('');
+      }
+
+      function renderSchedule() {
+        const sc = ROUTE.scenarios[st.scenario];
+        document.getElementById('heroScenarioTitle').textContent = sc.label;
+        document.querySelectorAll('[data-sc]').forEach((b) => b.classList.toggle('active', b.dataset.sc === st.scenario));
+        renderDayTabs('schedDayTabs');
+
+        const day = sc.days.find((d) => d.dayNum === st.day) || sc.days[0];
+        const stopsHtml = day.stops.map((s) => {
+          const doneKey = `${st.scenario}-d${day.dayNum}-s${s.num}`;
+          const isDone = st.doneStops.includes(doneKey);
+          const photos = getPhotos(s);
+          const place = s.placeId ? placeMap[s.placeId] : null;
+          const mapsQ = place ? place.mapsQuery : `${s.name} Toyama`;
+          const isTaxiLeg = /taxi/i.test(s.transit);
+
+          const railHtml = photos.length ? `
+            <div class="photo-rail">
+              ${photos.map((ph, idx) => `
+                <button class="photo-slide ${photos.length === 1 ? 'solo' : ''}" data-open-lb="${day.dayNum}:${s.num}:${idx}">
+                  <img src="${ph.src}" alt="${esc(ph.caption)}" loading="lazy">
+                  <span>${esc(ph.caption)}${photos.length > 1 ? ` (${idx + 1}/${photos.length})` : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : '';
+
+          return `
+            <article class="stop-card ${s.isCore ? 'is-core' : ''} ${isDone ? 'is-done' : ''}">
+              <div class="stop-head">
+                <span class="stop-num">${s.num}</span>
+                <div class="stop-head-info">
+                  <div class="stop-time-row">
+                    <span class="time-chip">${esc(s.time)}</span>
+                    <span class="dwell-chip">⏱ ${esc(s.dwell)}</span>
+                    ${s.isCore ? `<span class="star-chip">${esc(s.badge)}</span>` : ''}
+                  </div>
+                  <h3 class="stop-title">${esc(s.name)}</h3>
+                </div>
+              </div>
+              ${railHtml}
+              <div class="stop-body">
+                <p class="stop-detail">${esc(s.detail)}</p>
+                <div class="info-box ${isTaxiLeg ? 'taxi-box' : ''}"><strong>🚆 Transit:</strong> ${esc(s.transit)}</div>
+                <div class="info-box"><strong>💴 Est. Cost:</strong> ${esc(s.cost)}</div>
+                <div class="stop-actions">
+                  <button class="pill-btn ${isDone ? 'done-active' : ''}" data-done="${doneKey}">${isDone ? '✓ Done' : '○ Mark Done'}</button>
+                  <a class="pill-btn primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQ)}" target="_blank" rel="noopener">Maps ↗</a>
+                  ${place ? `<button class="pill-btn" data-driver="${esc(place.jp)}|${esc(place.name)} (${esc(place.romaji)})|Show to taxi driver or station staff">JP Card</button>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('schedContent').innerHTML = `
+          <div class="day-banner" style="background:linear-gradient(135deg,#132235,${day.corridorColor});">
+            <div class="day-banner-kicker">${esc(day.dateLabel)} · ${esc(day.corridor)}</div>
+            <h2>${esc(day.title)}</h2>
+            <p>${esc(day.paceNote)}</p>
+            <div class="day-cost-chips">
+              <span class="day-cost-chip">🚆 ${esc(day.estTransitCost)}</span>
+              <span class="day-cost-chip">🎟 ${esc(day.estActivityCost)}</span>
+            </div>
+          </div>
+          <div class="stop-list">${stopsHtml}</div>
+        `;
+      }
+
+      function buildMobileDaySvg(day) {
+        const vb = (day.mapViewBox || '145 255 510 500').split(/\s+/).map(Number);
+        const sc = Math.max(0.62, Math.min(1.15, (vb[2] || 500) / 500));
+        const modeStyle = {
+          shinkansen: { stroke: '#c89b3c', dash: `${9*sc} ${5*sc}`, w: 4.5*sc, ico: '🚄' },
+          train:      { stroke: '#1d4f7a', dash: 'none',            w: 4.2*sc, ico: '🚆' },
+          bus:        { stroke: '#2f6b48', dash: `${7*sc} ${4.5*sc}`, w: 4.2*sc, ico: '🚌' },
+          taxi:       { stroke: '#c8422b', dash: `${4*sc} ${3.5*sc}`, w: 4.8*sc, ico: '🚕' },
+          walk:       { stroke: '#64748b', dash: `${3*sc} ${3.5*sc}`, w: 3.5*sc, ico: '🚶' }
+        };
+        const byNum = Object.fromEntries(day.stops.map((s) => [s.num, s]));
+
+        const markers = Object.entries(modeStyle).map(([m, st]) => `
+          <marker id="ma-${day.dayNum}-${m}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="${st.stroke}"/>
+          </marker>
+        `).join('');
+
+        const legsSvg = day.legs.map((leg, i) => {
+          const a = byNum[leg.from], b = byNum[leg.to];
+          if (!a || !b) return '';
+          const ms = modeStyle[leg.mode] || modeStyle.train;
+          const x1 = a.mapPos.x, y1 = a.mapPos.y, x2 = b.mapPos.x, y2 = b.mapPos.y;
+          const dx = x2 - x1, dy = y2 - y1, dist = Math.hypot(dx, dy) || 1;
+          const curve = (i % 2 === 0 ? 1 : -1) * Math.min(54*sc, Math.max(18*sc, dist * 0.22));
+          const mx = (x1 + x2)/2 - (dy/dist)*curve;
+          const my = (y1 + y2)/2 + (dx/dist)*curve;
+          const lx = 0.25*x1 + 0.5*mx + 0.25*x2;
+          const ly = 0.25*y1 + 0.5*my + 0.25*y2;
+          const txt = `${ms.ico} ${leg.time} · ${leg.cost}`;
+          const fs = 8.8*sc, ph = 18*sc, pw = Math.max(66*sc, txt.length*5.1*sc + 12*sc);
+          return `
+            <path d="M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}" fill="none" stroke="${ms.stroke}" stroke-width="${ms.w}" ${ms.dash !== 'none' ? `stroke-dasharray="${ms.dash}"` : ''} stroke-linecap="round" marker-end="url(#ma-${day.dayNum}-${leg.mode})" />
+            <g transform="translate(${lx},${ly})">
+              <rect x="${-pw/2}" y="${-ph/2}" width="${pw}" height="${ph}" rx="${ph/2}" fill="rgba(13,24,38,0.92)" stroke="${ms.stroke}" stroke-width="${1.2*sc}"/>
+              <text y="${fs*0.35}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="600" font-family="IBM Plex Mono, monospace">${esc(txt)}</text>
+            </g>
+          `;
+        }).join('');
+
+        const stopsSvg = day.stops.map((s) => {
+          const fill = s.isCore ? '#c8422b' : '#163a5f';
+          const ring = s.isCore ? '#f4c542' : '#fff';
+          const short = s.name
+            .replace('Arrive Toyama Station & Check-In / Decompress', 'Toyama Station')
+            .replace('Fugan Canal Kansui Park & Scenic Starbucks', 'Kansui Park')
+            .replace('Early NYE Dinner (Before 18:00 Closures!)', 'Toyama Marche')
+            .replace('Midnight Hatsumode at Hie Shrine', 'Hie Shrine')
+            .replace('Toyama Sta. → Shin-Takaoka → Komaki Port', 'Toyama Station')
+            .replace('Shogawa Gorge Winter Boat Cruise (Nagasaki Bridge)', 'Shogawa Boat')
+            .replace('Shogawa Gorge Winter Boat Cruise', 'Shogawa Boat')
+            .replace('Gokayama UNESCO Village (Ainokura)', 'Ainokura Village')
+            .replace('Amaharashi Coast & Onnaiwa Rock', 'Amaharashi Coast')
+            .replace('Unazuki Onsen Snow-View Rotenburo & Red Bridge', 'Unazuki Onsen')
+            .replace('National Treasure Zuiryuji Temple (Open Jan 1!)', 'Zuiryuji Temple')
+            .replace('Back at Toyama Station · Kan-buri Lunch & Masuzushi Bento', 'Toyama Station')
+            .slice(0, 18);
+          const r = 12*sc, fN = 10.5*sc, fL = 9.2*sc, lh = 17*sc, lw = Math.max(66*sc, short.length*5.6*sc + 12*sc);
+          const ly = s.num === 2 ? -(r + lh*0.75) : (r + lh*0.8);
+          return `
+            <g transform="translate(${s.mapPos.x},${s.mapPos.y})">
+              ${s.isCore ? `<circle r="${r*1.5}" fill="rgba(244,197,66,0.35)"/>` : ''}
+              <circle r="${r}" fill="${fill}" stroke="${ring}" stroke-width="${2.5*sc}"/>
+              <text y="${fN*0.36}" text-anchor="middle" fill="#fff" font-size="${fN}" font-weight="700" font-family="IBM Plex Mono, monospace">${s.num}</text>
+              <rect x="${-lw/2}" y="${ly - lh/2}" width="${lw}" height="${lh}" rx="${4.5*sc}" fill="rgba(255,255,255,0.95)" stroke="rgba(19,34,53,0.22)" stroke-width="${1*sc}"/>
+              <text y="${ly + fL*0.35}" text-anchor="middle" fill="#132235" font-size="${fL}" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${esc(short)}</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="${day.mapViewBox}" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="pSea-${day.dayNum}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--map-sea-deep)"/>
+                <stop offset="100%" stop-color="var(--map-sea-shallow)"/>
+              </linearGradient>
+              ${markers}
+            </defs>
+            <rect x="-260" y="0" width="1480" height="820" fill="url(#pSea-${day.dayNum})"/>
+            <path d="M-260,0 L285,0 L315,75 L340,165 L322,235 L335,295 L370,348 L430,378 L535,342 L615,358 L695,315 L775,245 L885,190 L1220,145 L1220,820 L-260,820 Z" fill="var(--map-land)" stroke="var(--map-coast)" stroke-width="2.2"/>
+            <path d="M265,755 Q310,685 358,622 Q390,545 432,378" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+            <path d="M510,755 Q522,640 538,465 Q538,400 534,342" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+            <path d="M845,455 Q795,380 766,318 Q735,280 715,245" fill="none" stroke="var(--map-river)" stroke-width="2.5" opacity="0.55"/>
+            ${legsSvg}
+            ${stopsSvg}
+          </svg>
+        `;
+      }
+
+      function renderMaps() {
+        const sc = ROUTE.scenarios[st.scenario];
+        renderDayTabs('mapDayTabs');
+        const day = sc.days.find((d) => d.dayNum === st.day) || sc.days[0];
+        const ico = { shinkansen: '🚄', train: '🚆', bus: '🚌', taxi: '🚕', walk: '🚶' };
+
+        document.getElementById('mapContent').innerHTML = `
+          <div class="map-card">
+            <div class="day-banner" style="margin:0;border-radius:0;background:linear-gradient(135deg,#132235,${day.corridorColor});">
+              <div class="day-banner-kicker">${esc(day.dateLabel)}</div>
+              <h2 style="font-size:1.3rem;">${esc(day.title)}</h2>
+            </div>
+            <div class="map-canvas">${buildMobileDaySvg(day)}</div>
+            <div class="map-legend">
+              <span>🚄 Shinkansen</span><span>🚆 Train</span><span>🚌 Bus</span><span>🚕 Taxi</span><span>🚶 Walk</span>
+            </div>
+            <div class="leg-list">
+              ${day.legs.map((leg) => `
+                <div class="leg-item mode-${leg.mode}">
+                  <div class="leg-top">
+                    <span>${ico[leg.mode] || '🚆'} Stop ${leg.from} → Stop ${leg.to}</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;">${esc(leg.time)} · ${esc(leg.cost)}</span>
+                  </div>
+                  <div style="color:var(--ink-soft);margin-top:0.15rem;">${esc(leg.label)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFoodAndPrep() {
+        const topFoods = DATA.foods.slice(0, 7);
+        document.getElementById('phoneFoodList').innerHTML = topFoods.map((f) => {
+          const chk = st.eatenFoods.includes(f.id);
+          return `
+            <label class="check-row ${chk ? 'checked' : ''}">
+              <input type="checkbox" data-eat="${f.id}" ${chk ? 'checked' : ''}>
+              <div>
+                <strong>${esc(f.name)}</strong> <span style="opacity:0.7;">(${esc(f.jp)})</span><br>
+                <span style="font-size:0.76rem;color:var(--ink-soft);">${esc(f.whereToEat)} · ${esc(f.price)}</span>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        document.getElementById('phonePackList').innerHTML = DATA.packingChecklist.map((item) => {
+          const chk = st.checkedPack.includes(item.id);
+          return `
+            <label class="check-row ${chk ? 'checked' : ''}">
+              <input type="checkbox" data-pack="${item.id}" ${chk ? 'checked' : ''}>
+              <span>${esc(item.text)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      function openLightbox(photos, idx) {
+        lbPhotos = photos;
+        lbIdx = (idx + photos.length) % photos.length;
+        renderLb();
+        document.getElementById('lbSheet').hidden = false;
+      }
+      function renderLb() {
+        const p = lbPhotos[lbIdx];
+        if (!p) return;
+        document.getElementById('lbImg').src = p.src;
+        document.getElementById('lbCap').textContent = `${p.caption} (${lbIdx + 1}/${lbPhotos.length})`;
+        document.getElementById('lbCred').textContent = p.credit ? `Real photo: ${p.credit}` : '';
+        document.getElementById('lbPrev').hidden = lbPhotos.length <= 1;
+        document.getElementById('lbNext').hidden = lbPhotos.length <= 1;
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderSchedule();
+        renderMaps();
+        renderFoodAndPrep();
+      }
+
+      document.addEventListener('click', (e) => {
+        const scBtn = e.target.closest('[data-sc]');
+        if (scBtn) {
+          st.scenario = scBtn.dataset.sc;
+          save();
+          renderSchedule();
+          renderMaps();
+          toast(st.scenario === 'clearJan1' ? 'Switched: Clear Jan 1 Afternoon' : 'Switched: Clear Jan 2 Afternoon');
+          return;
+        }
+        const dayBtn = e.target.closest('[data-day]');
+        if (dayBtn) {
+          st.day = Number(dayBtn.dataset.day);
+          save();
+          renderSchedule();
+          renderMaps();
+          return;
+        }
+        const navBtn = e.target.closest('[data-tab]');
+        if (navBtn) {
+          activeTab = navBtn.dataset.tab;
+          document.querySelectorAll('.bnav-btn').forEach((b) => b.classList.toggle('active', b === navBtn));
+          document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const doneBtn = e.target.closest('[data-done]');
+        if (doneBtn) {
+          const k = doneBtn.dataset.done;
+          st.doneStops = st.doneStops.includes(k) ? st.doneStops.filter((x) => x !== k) : [...st.doneStops, k];
+          save();
+          renderSchedule();
+          return;
+        }
+        const drvBtn = e.target.closest('[data-driver]');
+        if (drvBtn) {
+          const [jp, en, note] = drvBtn.dataset.driver.split('|');
+          document.getElementById('driverJp').textContent = jp;
+          document.getElementById('driverEn').textContent = en;
+          document.getElementById('driverNote').textContent = note || '';
+          document.getElementById('driverSheet').hidden = false;
+          return;
+        }
+        const lbBtn = e.target.closest('[data-open-lb]');
+        if (lbBtn) {
+          const [dNum, sNum, pIdx] = lbBtn.dataset.openLb.split(':').map(Number);
+          const sc = ROUTE.scenarios[st.scenario];
+          const day = sc.days.find((d) => d.dayNum === dNum);
+          const stop = day && day.stops.find((s) => s.num === sNum);
+          if (stop) openLightbox(getPhotos(stop), pIdx);
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.matches('[data-eat]')) {
+          const id = e.target.dataset.eat;
+          st.eatenFoods = e.target.checked ? [...new Set([...st.eatenFoods, id])] : st.eatenFoods.filter((x) => x !== id);
+          save();
+          renderFoodAndPrep();
+        } else if (e.target.matches('[data-pack]')) {
+          const id = e.target.dataset.pack;
+          st.checkedPack = e.target.checked ? [...new Set([...st.checkedPack, id])] : st.checkedPack.filter((x) => x !== id);
+          save();
+          renderFoodAndPrep();
+        }
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        st.theme = st.theme === 'dark' ? 'light' : 'dark';
+        save();
+        applyTheme();
+      });
+      document.getElementById('btnCloseDriver').addEventListener('click', () => { document.getElementById('driverSheet').hidden = true; });
+      document.getElementById('driverSheet').addEventListener('click', (e) => { if (e.target.id === 'driverSheet') e.target.hidden = true; });
+      document.getElementById('lbClose').addEventListener('click', () => { document.getElementById('lbSheet').hidden = true; });
+      document.getElementById('lbSheet').addEventListener('click', (e) => { if (e.target.id === 'lbSheet') e.target.hidden = true; });
+      document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; renderLb(); });
+      document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbPhotos.length; renderLb(); });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
